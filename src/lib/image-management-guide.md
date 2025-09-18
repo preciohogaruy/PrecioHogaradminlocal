@@ -1,0 +1,11 @@
+
+# Guía General para la Ubicación de Imágenes en Proyectos Next.js
+
+| Tipo de Imagen | Dónde se Implementa | Ejemplo de Caso de Uso |
+| :--- | :--- | :--- |
+| **Logos, Iconos y Favicons**<br/>*(Imágenes de Marca)* | **Carpeta `/public`**: Se guardan directamente aquí.<br/>**Componente `next/image` o `img`**: Se usan en componentes como `Navbar.tsx`, `Footer.tsx` o en `layout.tsx` para el favicon. | **Logo de la empresa**: `<Image src="/logotienda.svg" ... />` en tu barra de navegación.<br/><br/>**Favicon**: Se define en los metadatos de `layout.tsx` apuntando a un archivo en `/public/favicon.ico`. |
+| **Imágenes de Fondo (Banners)**<br/>*(Decorativas y de Sección)* | **Tailwind CSS o CSS Modules**: Se aplican como `background-image`.<br/>**Ubicación de la imagen**: Generalmente en la carpeta `/public/banners/` para mantener el orden. | **Banner principal (Hero Section)**: En `HeroSection.tsx`, se añade una clase de Tailwind: `className="bg-[url('/banners/banner_principal.jpg')]`. |
+| **Imágenes de Detalle (Contenido)**<br/>*(Fotos de Productos, Avatares)* | **Componente `next/image`**: Es el método preferido para optimización.<br/>**Fuente de la imagen**: La URL proviene de una base de datos, un CMS o un servicio de almacenamiento externo (ej. Cloudinary, Amazon S3). | **Foto de un producto**: En `ProductCard.tsx`, se usa `<Image src={product.imageUrl} ... />`, donde `product.imageUrl` es la URL obtenida desde tu base de datos Prisma. |
+| **Ilustraciones o Imágenes de Marketing**<br/>*(Contenido visual de apoyo)* | **Carpeta `/public/assets/`**: Para organizar ilustraciones.<br/>**Componente `next/image`**: Se insertan directamente en los componentes que las necesitan (ej. `CtaSection.tsx`, `FeaturesSection.tsx`). | **Ilustración de "muebles"**: En tu `CtaSection.tsx`, se muestra con `<Image src="/assets/muebles.png" ... />`. |
+| **Imágenes para el CMS o Blog**<br/>*(Contenido editorial)* | **Servicio de CMS (ej. Contentful, Strapi) o Markdown**: Las imágenes se gestionan desde un sistema externo o se guardan en el repositorio si usas un blog basado en archivos. | **Imagen de un artículo**: En un componente `[slug].tsx` para un post, la URL de la imagen se obtiene del CMS y se pasa al componente `next/image`. |
+
