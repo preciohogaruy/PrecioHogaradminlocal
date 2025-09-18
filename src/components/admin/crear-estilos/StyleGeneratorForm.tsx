@@ -62,15 +62,21 @@ export function StyleGeneratorForm() {
     try {
       const imageDataUri = await fileToDataUri(values.image);
       const result = await analyzeImageStyle({ imageDataUri });
-      setAnalysisResult(result);
-      toast.success('Análisis Completado', {
-        description: 'Se ha extraído el perfil de estilo de la imagen.',
-      });
+      
+      if (result) {
+        setAnalysisResult(result);
+        toast.success('Análisis Completado', {
+          description: 'Se ha extraído el perfil de estilo de la imagen.',
+        });
+      } else {
+        throw new Error('La respuesta de la IA estaba vacía.');
+      }
     } catch (error) {
       console.error('Error analyzing image:', error);
-      setServerError('No se pudo analizar la imagen. Inténtalo de nuevo.');
+      const errorMessage = error instanceof Error ? error.message : 'No se pudo analizar la imagen. Inténtalo de nuevo.';
+      setServerError(errorMessage);
       toast.error('Error de Análisis', {
-        description: 'No se pudo analizar la imagen. Inténtalo de nuevo.',
+        description: errorMessage,
       });
     } finally {
       setIsAnalyzing(false);

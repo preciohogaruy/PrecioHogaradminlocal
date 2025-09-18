@@ -28,8 +28,8 @@ const AnalyzeImageStyleOutputSchema = z.object({
 });
 export type AnalyzeImageStyleOutput = z.infer<typeof AnalyzeImageStyleOutputSchema>;
 
-export async function analyzeImageStyle(input: AnalyzeImageStyleInput): Promise<AnalyzeImageStyleOutput> {
-  return analyzeImageStyleFlow(input);
+export async function analyzeImageStyle(input: AnalyzeImageStyleInput) {
+  return await analyzeImageStyleFlow(input);
 }
 
 const analyzeImageStylePrompt = ai.definePrompt({
