@@ -8,4 +8,4 @@ Disallow: /api/*
 Allow: /
 
 # Ubicación del Sitemap
-Sitemap: https://preciohogaruy.netlify.app/sitemap.xml
+Sitemap: https://preciohogar.vercel.app/sitemap.xml

@@ -1,7 +1,7 @@
 import { getProducts } from '@/lib/products';
 import { MetadataRoute } from 'next';
 
-const URL = 'https://preciohogaruy.netlify.app';
+const URL = 'https://preciohogar.vercel.app/';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { products } = await getProducts({ limit: 100 }); // Ajusta el límite según sea necesario
