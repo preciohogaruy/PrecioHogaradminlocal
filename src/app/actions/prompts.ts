@@ -3,7 +3,7 @@
 
 import prisma from '@/lib/db';
 import { revalidatePath } from 'next/cache';
-import { Prisma } from '@prisma/client';
+import { Prisma, type GeneratedPrompt } from '@prisma/client';
 
 export async function saveGeneratedPrompt(formData: FormData) {
     const data = {
@@ -31,8 +31,7 @@ export async function saveGeneratedPrompt(formData: FormData) {
             },
         });
         
-        // Opcional: revalidar una página donde se listen los prompts guardados
-        // revalidatePath('/admin/prompts-guardados');
+        revalidatePath('/admin/ver-prompt');
 
         return { success: true, error: null };
     } catch (error) {
@@ -49,5 +48,37 @@ export async function saveGeneratedPrompt(formData: FormData) {
             success: false,
             error: 'No se pudo guardar el prompt. Por favor, inténtelo de nuevo más tarde.'
         };
+    }
+}
+
+
+export async function getGeneratedPrompts(): Promise<GeneratedPrompt[]> {
+    try {
+        const prompts = await prisma.generatedPrompt.findMany({
+            orderBy: {
+                createdAt: 'desc',
+            },
+            include: {
+                imageType: true,
+                style: true,
+            }
+        });
+        return prompts;
+    } catch (error) {
+        console.error("Error fetching generated prompts:", error);
+        return [];
+    }
+}
+
+export async function deleteGeneratedPrompt(id: number): Promise<{ success: boolean; error: string | null }> {
+    try {
+        await prisma.generatedPrompt.delete({
+            where: { id },
+        });
+        revalidatePath('/admin/ver-prompt');
+        return { success: true, error: null };
+    } catch (error) {
+        console.error('Error deleting prompt:', error);
+        return { success: false, error: 'No se pudo eliminar el prompt.' };
     }
 }

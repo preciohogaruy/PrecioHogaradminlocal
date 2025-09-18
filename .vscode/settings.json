@@ -1,5 +1,8 @@
 {
     "IDX.agenticWorkspace": true,
+    "IDX.aI.enableCodebaseIndexing": true,
+    "inlineChat.accessibleDiffView": "auto",
+    "chat.agent.enabled": true,
     "npm.packageManager": "bun",
     "npm.scriptRunner": "bun"
 }

@@ -1,3 +1,44 @@
 {
-  "relations": []
+  "relations": [
+    {
+      "imageTypeId": 2,
+      "imagePromptStyleId": 2
+    },
+    {
+      "imageTypeId": 1,
+      "imagePromptStyleId": 1
+    },
+    {
+      "imageTypeId": 3,
+      "imagePromptStyleId": 3
+    },
+    {
+      "imageTypeId": 4,
+      "imagePromptStyleId": 4
+    },
+    {
+      "imageTypeId": 6,
+      "imagePromptStyleId": 6
+    },
+    {
+      "imageTypeId": 7,
+      "imagePromptStyleId": 7
+    },
+    {
+      "imageTypeId": 5,
+      "imagePromptStyleId": 5
+    },
+    {
+      "imageTypeId": 8,
+      "imagePromptStyleId": 8
+    },
+    {
+      "imageTypeId": 9,
+      "imagePromptStyleId": 9
+    },
+    {
+      "imageTypeId": 10,
+      "imagePromptStyleId": 10
+    }
+  ]
 }

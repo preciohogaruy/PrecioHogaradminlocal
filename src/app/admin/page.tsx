@@ -1,5 +1,5 @@
 
-import { ImageIcon, List, Shapes, Sparkles, Paintbrush } from 'lucide-react';
+import { ImageIcon, List, Shapes, Sparkles, Paintbrush, View } from 'lucide-react';
 import ToolCard from '@/components/inicio/ToolCard';
 
 export default function AdminPage() {
@@ -28,6 +28,13 @@ export default function AdminPage() {
             title="Generador de Prompts"
             description="Crea prompts para la IA de imágenes, manteniendo un estilo visual consistente en todo el proyecto."
             linkText="Ir a la herramienta"
+          />
+          <ToolCard
+            href="/admin/ver-prompt"
+            icon={<View className="w-8 h-8 text-primary" />}
+            title="Ver Prompts Guardados"
+            description="Explora, revisa y gestiona todos los prompts de IA para imágenes que has guardado previamente."
+            linkText="Ir al historial"
           />
            <ToolCard
             href="/admin/crear-estilos"
