@@ -1,0 +1,54 @@
+{
+  "imagepromptstyles": [
+    {
+      "id": 1,
+      "name": "Producto fondo ",
+      "styleJson": "{ \"style\": \"Retrofuturista, Vaporwave, Digital Abstracto\", \"composition\": \"Composición descentrada con una esfera grande y luminosa como punto focal principal, y una cuadrícula de perspectiva que se extiende desde el primer plano, creando profundidad.\", \"lighting\": \"Iluminación de neón y auto-luminiscente, con un resplandor difuso que emana de la esfera y las líneas de la cuadrícula, creando un efecto de brillo artificial.\", \"mood\": \"Nostálgico, futurista, etéreo y sereno, con una sensación de espacio digital o virtual.\", \"extras\": \"Paleta de colores dominada por tonos morados profundos, azules eléctricos y cian neón brillante. Incorpora un patrón de cuadrícula de perspectiva y una sutil textura de líneas horizontales tipo 'scanline' en el fondo para un efecto retro-digital.\"\r\n}"
+    },
+    {
+      "id": 2,
+      "name": "Banner ",
+      "styleJson": "{ \"style\": \"Arte digital abstracto y moderno\", \"composition\": \"Composición fluida y equilibrada con ondas entrelazadas que se extienden a lo largo del marco horizontal\", \"lighting\": \"Iluminación suave y difusa inherente al gradiente de color, creando un resplandor etéreo\", \"mood\": \"Sereno, sofisticado y armonioso, transmitiendo una sensación de calma dinámica\", \"extras\": \"Paleta de colores complementarios que transiciona suavemente de tonos cálidos (naranja) a fríos (azul verdoso); uso de líneas finas y etéreas que generan movimiento y profundidad\"\r\n}"
+    },
+    {
+      "id": 3,
+      "name": "Banner de Ofertas",
+      "styleJson": "{ \"style\": \"Diseño gráfico dinámico que combina fotografía de producto con elementos gráficos llamativos\", \"composition\": \"Varios productos populares de diferentes categorías (un electrodoméstico, un mueble) colocados en un ángulo diagonal con una etiqueta de descuento grande superpuesta\", \"lighting\": \"Iluminación de alto contraste sobre los productos para que resalten del fondo\", \"mood\": \"Energético, emocionante y urgente\", \"extras\": \"Uso prominente del color de la marca (#2563eb) en el fondo o en las formas gráficas. Tipografía grande y audaz para 'OFERTAS'.\"\r\n}"
+    },
+    {
+      "id": 4,
+      "name": "Hero Banner de Inicio",
+      "styleJson": "{ \"style\": \"Fotografía de interiorismo, estilo escandinavo moderno y luminoso\", \"composition\": \"Plano general de un salón-comedor de concepto abierto, limpio y ordenado, mostrando diversos productos (sofá, lámpara, mesa, decoración)\", \"lighting\": \"Luz natural brillante y suave que entra por grandes ventanales, creando un ambiente acogedor\", \"mood\": \"Aspiracional pero alcanzable, familiar, fresco y confiable\", \"extras\": \"Toques de color azul (#2563eb) en cojines o elementos decorativos para alinear con la marca. Plantas de interior para añadir vida.\"\r\n}"
+    },
+    {
+      "id": 5,
+      "name": "Default",
+      "styleJson": "{ \"style\": \"Fotografía de producto profesional para e-commerce\", \"composition\": \"Composición limpia y centrada, con espacio negativo\", \"lighting\": \"Iluminación de estudio brillante y uniforme, sin sombras duras\", \"mood\": \"Moderno, limpio y aspiracional\", \"extras\": \"Fondos de colores sólidos o degradados sutiles que complementen el producto\"\r\n}"
+    },
+    {
+      "id": 6,
+      "name": "Hero Section",
+      "styleJson": "{ \"style\": \"Fotografía de estilo de vida cinematográfica y de alta calidad\", \"composition\": \"Regla de los tercios, con el producto como punto focal pero en un contexto de uso\", \"lighting\": \"Luz natural suave y difusa (ej. luz de ventana) o luz dorada del atardecer\", \"mood\": \"Inspirador, cálido y acogedor\", \"extras\": \"Lente de enfoque suave (bokeh) para desenfocar el fondo y resaltar el producto\"\r\n}"
+    },
+    {
+      "id": 7,
+      "name": "Product Card",
+      "styleJson": "{ \"style\": \"Fotografía de producto profesional sobre fondo neutro\", \"composition\": \"Producto centrado, ocupando aproximadamente el 70-80% del encuadre\", \"lighting\": \"Iluminación de estudio brillante y uniforme para mostrar detalles\", \"mood\": \"Limpio, claro y directo\", \"extras\": \"Sombra proyectada suave para dar profundidad\"\r\n}"
+    },
+    {
+      "id": 8,
+      "name": "Category Banner",
+      "styleJson": "{ \"style\": \"Composición de productos estilo 'flat lay' o bodegón moderno\", \"composition\": \"Vista cenital (desde arriba) o en perspectiva isométrica\", \"lighting\": \"Iluminación brillante y uniforme\", \"mood\": \"Organizado, vibrante y atractivo\", \"extras\": \"Los productos deben estar dispuestos de forma artística, se pueden incluir elementos decorativos que refuercen la categoría\"\r\n}"
+    },
+    {
+      "id": 9,
+      "name": "Newsletter Background",
+      "styleJson": "{ \"style\": \"Imagen de fondo texturizada y sutil\", \"composition\": \"Minimalista, con mucho espacio negativo\", \"lighting\": \"Luz suave y ambiental\", \"mood\": \"Sereno, limpio y premium\", \"extras\": \"Texturas como madera clara, mármol blanco, lino o concreto pulido\"\r\n}"
+    },
+    {
+      "id": 10,
+      "name": "Shopping Cart Empty State",
+      "styleJson": "{ \"style\": \"Ilustración 3D o fotografía conceptual\", \"composition\": \"Un carrito de compras vacío pero estilizado en el centro de la imagen\", \"lighting\": \"Iluminación suave y optimista\", \"mood\": \"Juguetón, amigable y que invite a la acción\", \"extras\": \"Puede estar rodeado de formas geométricas de los colores de la marca\"\r\n}"
+    }
+  ]
+}

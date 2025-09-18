@@ -1,11 +1,11 @@
 
 import { PrismaClient } from '@prisma/client';
-
-// Importar los datos de los archivos JSON
-import categoriesData from './data/categories.json';
+import bcrypt from 'bcryptjs';
+import usersData from './data/users.json';
+import categoriesData from './data/categorys.json';
 import productsData from './data/products.json';
-import imagetypesData from './data/imagetypes.json';
-import imagepromptstylesData from './data/imagepromptstyles.json';
+import imagetypeData from './data/imagetypes.json';
+import imagepromptstyleData from './data/imagepromptstyles.json';
 import relationsData from './data/relations.json';
 
 const prisma = new PrismaClient();
@@ -13,9 +13,38 @@ const prisma = new PrismaClient();
 async function main() {
   console.log(`Start seeding ...`);
 
+    // Limpiar la base de datos en un orden que respete las dependencias
+    console.log('Cleaning database...');
+    await prisma.imagePromptStyleOnImageType.deleteMany({});
+    await prisma.generatedPrompt.deleteMany({});
+    await prisma.imagePromptStyle.deleteMany({});
+    await prisma.imageType.deleteMany({});
+    await prisma.product.deleteMany({});
+    await prisma.category.deleteMany({});
+    await prisma.user.deleteMany({});
+    console.log('Database cleaned.');
+
+  // 1. Cargar Usuarios
+  console.log('Creating users...');
+  const userPromises = usersData.users.map(user => {
+    return bcrypt.hash(user.password, 10).then(hashedPassword => ({
+      ...user,
+      password: hashedPassword,
+    }));
+  });
+
+  const usersWithHashedPasswords = await Promise.all(userPromises);
+
+  await prisma.user.createMany({
+    data: usersWithHashedPasswords,
+    skipDuplicates: true,
+  });
+  console.log(`${usersWithHashedPasswords.length} users created.`);
+
+
   // 2. Cargar Tipos de Imagen
   console.log('Seeding image types...');
-  for (const imageType of imagetypesData.imagetypes) {
+  for (const imageType of imagetypeData.imagetypes) {
       await prisma.imageType.upsert({
           where: { id: imageType.id },
           update: { name: imageType.name },
@@ -27,44 +56,33 @@ async function main() {
   }
   console.log('Image types seeded.');
 
+
   // 3. Cargar Estilos de Prompt de Imagen
   console.log('Seeding image prompt styles...');
-  for (const style of imagepromptstylesData.imagepromptstyles) {
+  for (const style of imagepromptstyleData.imagepromptstyles) {
       await prisma.imagePromptStyle.upsert({
           where: { id: style.id },
           update: {
             name: style.name,
-            styleJson: style.styleJson,
+            styleJson: style.styleJson as any,
           },
           create: {
               id: style.id,
               name: style.name,
-              styleJson: style.styleJson,
+              styleJson: style.styleJson as any,
           }
       });
   }
   console.log('Image prompt styles seeded.');
 
-  // 4. Cargar Relaciones entre Estilos y Tipos de Imagen
-  console.log('Seeding relations for styles and types...');
-  for (const relation of relationsData.relations) {
-      // Usamos `upsert` para evitar errores si la relación ya existe
-      await prisma.imagePromptStyleOnImageType.upsert({
-          where: {
-              imageTypeId_imagePromptStyleId: {
-                  imageTypeId: relation.imageTypeId,
-                  imagePromptStyleId: relation.imagePromptStyleId,
-              },
-          },
-          update: {},
-          create: {
-              imageTypeId: relation.imageTypeId,
-              imagePromptStyleId: relation.imagePromptStyleId,
-          },
-      });
-  }
+  // 4. Cargar Relaciones entre Estilos y Tipos
+  console.log('Seeding style-to-type relations...');
+  await prisma.imagePromptStyleOnImageType.createMany({
+    data: relationsData.relations,
+    skipDuplicates: true,
+  });
   console.log('Relations seeded.');
-  
+
   // 5. Cargar Categorías
   console.log('Seeding categories...');
   for (const category of categoriesData.categorys) {
@@ -85,40 +103,44 @@ async function main() {
 
   // Mapear IDs de categoría para una búsqueda rápida
   const allCategories = await prisma.category.findMany({ select: { id: true, name: true } });
-  const categoryMap = new Map(allCategories.map(c => [c.id, c.name]));
+  const categoryMap = new Map(allCategories.map(c => [c.name, c.id]));
 
   // 6. Cargar Productos
   console.log('Seeding products...');
   for (const product of productsData.products) {
-    // Usar upsert para crear o actualizar productos basados en un ID único
-    if (categoryMap.has(product.categoryId)) {
-      await prisma.product.upsert({
-        where: { productId: product.productId },
-        update: {
-          title: product.title,
-          description: product.description,
-          price: product.price,
-          quantity: product.quantity,
-          rating: product.rating,
-          badge: product.badge,
-          categoryId: product.categoryId,
-          image: product.image,
-          isActive: true,
-        },
-        create: {
-          productId: product.productId,
-          title: product.title,
-          description: product.description,
-          price: product.price,
-          quantity: product.quantity,
-          rating: product.rating,
-          badge: product.badge,
-          categoryId: product.categoryId,
-          image: product.image,
-        },
-      });
+    const categoryName = allCategories.find(c => c.id === product.categoryId)?.name;
+    
+    if (categoryName && categoryMap.has(categoryName)) {
+      const categoryId = categoryMap.get(categoryName);
+      if (categoryId) {
+        await prisma.product.upsert({
+          where: { productId: product.productId },
+          update: {
+            title: product.title,
+            description: product.description,
+            price: product.price,
+            quantity: product.quantity,
+            rating: product.rating,
+            badge: product.badge,
+            categoryId: categoryId,
+            image: product.image,
+            isActive: true,
+          },
+          create: {
+            productId: product.productId,
+            title: product.title,
+            description: product.description,
+            price: product.price,
+            quantity: product.quantity,
+            rating: product.rating,
+            badge: product.badge,
+            categoryId: categoryId,
+            image: product.image,
+          },
+        });
+      }
     } else {
-      console.warn(`Category ID '${product.categoryId}' for product '${product.title}' not found. Skipping.`);
+      console.warn(`Category for product '${product.title}' not found. Skipping.`);
     }
   }
   console.log('Products seeded.');
@@ -128,7 +150,7 @@ async function main() {
 
 main()
   .catch((e) => {
-    console.error(e);
+    console.error('An error occurred during seeding:', e);
     process.exit(1);
   })
   .finally(async () => {

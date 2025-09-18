@@ -1,0 +1,44 @@
+{
+  "imagetypes": [
+    {
+      "id": 1,
+      "name": "Producto fondo"
+    },
+    {
+      "id": 2,
+      "name": "Banner"
+    },
+    {
+      "id": 3,
+      "name": "Banner de Ofertas"
+    },
+    {
+      "id": 4,
+      "name": "Hero Banner de Inicio"
+    },
+    {
+      "id": 5,
+      "name": "Default"
+    },
+    {
+      "id": 6,
+      "name": "Hero Section"
+    },
+    {
+      "id": 7,
+      "name": "Product Card"
+    },
+    {
+      "id": 8,
+      "name": "Category Banner"
+    },
+    {
+      "id": 9,
+      "name": "Newsletter Background"
+    },
+    {
+      "id": 10,
+      "name": "Shopping Cart Empty State"
+    }
+  ]
+}
