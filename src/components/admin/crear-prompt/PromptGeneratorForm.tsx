@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -15,18 +15,20 @@ import { generateImageDescription } from '@/ai/flows/generate-description-flow';
 import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
-import type { ImagePromptStyle } from '@prisma/client';
+import type { ImagePromptStyle, ImageType } from '@prisma/client';
+import { getImageTypes } from '@/app/actions/image-types';
+import { getStylesByImageType } from '@/app/actions/styles';
 
 const promptFormSchema = z.object({
+  imageTypeId: z.string().min(1, 'Debes seleccionar un tipo de imagen.'),
   styleId: z.string().min(1, 'Debes seleccionar un perfil de estilo.'),
   userDescription: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
-  componentType: z.string().optional().default('Product Hero'), // Default value
 });
 
 type PromptFormValues = z.infer<typeof promptFormSchema>;
 
 interface PromptGeneratorFormProps {
-  styles: ImagePromptStyle[];
+  initialStyles: ImagePromptStyle[];
 }
 
 const colorPalette = [
@@ -36,20 +38,59 @@ const colorPalette = [
     { name: "Blancos y Grises Claros", value: "hsl(210, 40%, 98%)" },
 ];
 
-export function PromptGeneratorForm({ styles }: PromptGeneratorFormProps) {
+export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [generatedPrompts, setGeneratedPrompts] = useState<GenerateImagePromptOutput | null>(null);
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
+  
+  const [imageTypes, setImageTypes] = useState<ImageType[]>([]);
+  const [styles, setStyles] = useState<ImagePromptStyle[]>(initialStyles);
+  const [isLoadingTypes, setIsLoadingTypes] = useState(true);
+  const [isLoadingStyles, setIsLoadingStyles] = useState(false);
+
 
   const form = useForm<PromptFormValues>({
     resolver: zodResolver(promptFormSchema),
     defaultValues: {
+      imageTypeId: '',
       styleId: '',
       userDescription: '',
-      componentType: 'Product Hero',
     },
   });
+
+  useEffect(() => {
+    async function fetchTypes() {
+      const types = await getImageTypes();
+      setImageTypes(types);
+      setIsLoadingTypes(false);
+    }
+    fetchTypes();
+  }, []);
+
+  const handleImageTypeChange = async (typeId: string) => {
+    form.setValue('imageTypeId', typeId);
+    form.setValue('styleId', ''); // Reset style selection
+    form.setValue('userDescription', ''); // Reset description
+    setGeneratedPrompts(null);
+    
+    if (!typeId) {
+        setStyles(initialStyles);
+        return;
+    }
+    
+    setIsLoadingStyles(true);
+    try {
+        const fetchedStyles = await getStylesByImageType(parseInt(typeId));
+        setStyles(fetchedStyles);
+    } catch (error) {
+        toast.error("Error al cargar estilos para este tipo de imagen.");
+        setStyles([]);
+    } finally {
+        setIsLoadingStyles(false);
+    }
+  };
+
 
   const handleSuggestDescription = async () => {
     const styleId = form.getValues('styleId');
@@ -66,9 +107,10 @@ export function PromptGeneratorForm({ styles }: PromptGeneratorFormProps) {
       }
       
       const contextProfile = JSON.parse(selectedStyle.styleJson);
+      const imageType = imageTypes.find(it => it.id === parseInt(form.getValues('imageTypeId')));
       
       const result = await generateImageDescription({ 
-        componentType: form.getValues('componentType') || 'Unknown', 
+        componentType: imageType?.name || 'Unknown', 
         contextProfile 
       });
 
@@ -94,13 +136,15 @@ export function PromptGeneratorForm({ styles }: PromptGeneratorFormProps) {
       const selectedStyle = styles.find(s => s.id === parseInt(values.styleId));
       if (!selectedStyle) {
         toast.error('Estilo no encontrado');
+        setIsGenerating(false);
         return;
       }
       
       const contextProfile = JSON.parse(selectedStyle.styleJson);
+      const imageType = imageTypes.find(it => it.id === parseInt(values.imageTypeId));
 
       const result = await generateImagePrompt({
-        componentType: values.componentType || 'Unknown',
+        componentType: imageType?.name || 'Unknown',
         userDescription: values.userDescription,
         contextProfile,
       });
@@ -135,35 +179,62 @@ export function PromptGeneratorForm({ styles }: PromptGeneratorFormProps) {
                         <Milestone className="w-6 h-6 text-primary"/>
                         <CardTitle>Paso 1: Describe tu Idea</CardTitle>
                     </div>
-                    <CardDescription>Selecciona un perfil de estilo, describe la imagen que tienes en mente (o deja que la IA te ayude) y genera los prompts.</CardDescription>
+                    <CardDescription>Selecciona un tipo de imagen y un perfil de estilo, describe la imagen (o deja que la IA te ayude) y genera los prompts.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                        <FormField
-                            control={form.control}
-                            name="styleId"
-                            render={({ field }) => (
-                                <FormItem>
-                                <FormLabel>Perfil de Estilo *</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                    <FormControl>
-                                    <SelectTrigger>
-                                        <SelectValue placeholder="Selecciona un perfil de estilo guardado" />
-                                    </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent>
-                                    {styles.map((style) => (
-                                        <SelectItem key={style.id} value={String(style.id)}>
-                                        {style.name}
-                                        </SelectItem>
-                                    ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                                </FormItem>
-                            )}
-                        />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <FormField
+                              control={form.control}
+                              name="imageTypeId"
+                              render={({ field }) => (
+                                  <FormItem>
+                                  <FormLabel>Tipo de Imagen *</FormLabel>
+                                  <Select onValueChange={handleImageTypeChange} defaultValue={field.value}>
+                                      <FormControl>
+                                      <SelectTrigger disabled={isLoadingTypes}>
+                                          <SelectValue placeholder={isLoadingTypes ? "Cargando tipos..." : "Selecciona un tipo"} />
+                                      </SelectTrigger>
+                                      </FormControl>
+                                      <SelectContent>
+                                      {imageTypes.map((type) => (
+                                          <SelectItem key={type.id} value={String(type.id)}>
+                                          {type.name}
+                                          </SelectItem>
+                                      ))}
+                                      </SelectContent>
+                                  </Select>
+                                  <FormMessage />
+                                  </FormItem>
+                              )}
+                          />
+                          <FormField
+                              control={form.control}
+                              name="styleId"
+                              render={({ field }) => (
+                                  <FormItem>
+                                  <FormLabel>Perfil de Estilo *</FormLabel>
+                                  <Select onValueChange={field.onChange} value={field.value} disabled={isLoadingStyles || !form.watch('imageTypeId')}>
+                                      <FormControl>
+                                      <SelectTrigger>
+                                          <SelectValue placeholder={isLoadingStyles ? "Cargando estilos..." : "Selecciona un estilo"} />
+                                      </SelectTrigger>
+                                      </FormControl>
+                                      <SelectContent>
+                                        {styles.length === 0 && !isLoadingStyles && <p className='p-2 text-xs text-muted-foreground'>No hay estilos para este tipo.</p>}
+                                        {styles.map((style) => (
+                                            <SelectItem key={style.id} value={String(style.id)}>
+                                            {style.name}
+                                            </SelectItem>
+                                        ))}
+                                      </SelectContent>
+                                  </Select>
+                                  <FormMessage />
+                                  </FormItem>
+                              )}
+                          />
+                        </div>
                         
                         <FormField
                             control={form.control}

@@ -15,7 +15,7 @@ export default async function CreatePromptPage() {
                 Crea prompts optimizados para generar imágenes consistentes con la identidad visual de tu marca, basándote en perfiles de estilo predefinidos.
             </p>
         </header>
-        <PromptGeneratorForm styles={styles} />
+        <PromptGeneratorForm initialStyles={styles} />
     </div>
   );
 }

@@ -13,10 +13,10 @@ yarn.lock
 pnpm-lock.yaml
 
 # Excluir archivos de datos y scripts de Prisma
-prisma/data/
+
 prisma/dev.db
-prisma/descargar.ts
-prisma/seed.ts
+
+
 
 # Excluir scripts de Python
 scripts/
