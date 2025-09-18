@@ -1,0 +1,43 @@
+
+[
+    {
+      "name": "Hogar",
+      "description": "Todo lo que necesitas para tu casa, desde decoración hasta organización.",
+      "tag": "HOG"
+    },
+    {
+      "name": "Tecnología",
+      "description": "Lo último en tecnología y gadgets para un hogar inteligente.",
+      "tag": "TEC"
+    },
+    {
+      "name": "Herramientas",
+      "description": "Las mejores herramientas para tus proyectos de bricolaje y reparaciones.",
+      "tag": "HER"
+    },
+    {
+      "name": "Dormitorio",
+      "description": "Ropa de cama, almohadas, colchones y todo para tu descanso.",
+      "tag": "DOR"
+    },
+    {
+      "name": "Baño",
+      "description": "Accesorios, organización y productos para un baño funcional y con estilo.",
+      "tag": "BAN"
+    },
+    {
+      "name": "Cocina",
+      "description": "Electrodomésticos, utensilios y accesorios para el corazón de tu hogar.",
+      "tag": "COC"
+    },
+    {
+      "name": "Cuidado Personal",
+      "description": "Productos para tu bienestar, salud y belleza.",
+      "tag": "CPE"
+    },
+    {
+      "name": "Otros",
+      "description": "Una variedad de productos para diferentes necesidades y gustos.",
+      "tag": "OTR"
+    }
+]

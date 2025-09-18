@@ -1,15 +1,11 @@
-{
-  "users": [
+
+[
     {
-      "id": 1,
-      "email": "a@a.com",
-      "name": "Matias",
-      "password": "$2a$10$kiTnKgO/Jm6Kp.nJikwwMO5rwg8JPV1Cetj9ol.XKb556DFfKCJ/i",
-      "phone": "1234567",
-      "address": "Ignacio Medina 3257",
-      "deliveryNotes": null,
-      "createdAt": "2025-09-18T08:14:49.679Z",
-      "updatedAt": "2025-09-18T08:14:49.679Z"
+      "name": "Admin User",
+      "email": "admin@preciohogar.com",
+      "password": "password123",
+      "phone": "099123456",
+      "address": "Av. Principal 1234, Montevideo",
+      "deliveryNotes": "Entregar en portería de 9 a 18 hs."
     }
-  ]
-}
+]
