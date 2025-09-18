@@ -10,14 +10,12 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'genkit';
-
-// Hacer el esquema flexible para aceptar diferentes estructuras de perfil.
-const ImagePromptProfileSchema = z.record(z.any());
+import prisma from '@/lib/db';
 
 const GenerateImagePromptInputSchema = z.object({
   componentType: z.string().describe('El componente o tipo de escena para la que se necesita la imagen (ej: Hero Section, Product Card).'),
   userDescription: z.string().describe('Una descripción simple del usuario sobre lo que debe contener la imagen.'),
-  contextProfile: ImagePromptProfileSchema.describe('El perfil de estilo JSON obtenido de la base de datos.'),
+  styleId: z.number().describe('El ID del perfil de estilo a obtener de la base de datos.'),
 });
 export type GenerateImagePromptInput = z.infer<typeof GenerateImagePromptInputSchema>;
 
@@ -33,7 +31,11 @@ export async function generateImagePrompt(input: GenerateImagePromptInput): Prom
 
 const detailedScenePrompt = ai.definePrompt({
     name: 'detailedSceneGenerator',
-    input: { schema: GenerateImagePromptInputSchema },
+    input: { schema: z.object({
+        componentType: z.string(),
+        userDescription: z.string(),
+        contextProfile: z.any(),
+    }) },
     prompt: `Eres un director de arte y estratega de marketing para la tienda de e-commerce "PrecioHogar".
     Tu misión es crear un concepto visual detallado para una imagen promocional. Debes seguir un brief creativo estricto y expandir una idea simple del usuario.
 
@@ -100,11 +102,25 @@ const generateImagePromptFlow = ai.defineFlow(
     outputSchema: GenerateImagePromptOutputSchema,
   },
   async (input) => {
-    // 1. Generar la escena detallada usando el perfil de contexto
-    const sceneResponse = await detailedScenePrompt(input);
+    // 1. Obtener el perfil de estilo desde la base de datos
+    const styleProfile = await prisma.imagePromptStyle.findUnique({
+        where: { id: input.styleId },
+    });
+
+    if (!styleProfile) {
+        throw new Error(`No se pudo encontrar el perfil de estilo con ID: ${input.styleId}`);
+    }
+
+    const contextProfile = JSON.parse(styleProfile.styleJson as string);
+
+    // 2. Generar la escena detallada usando el perfil de contexto
+    const sceneResponse = await detailedScenePrompt({
+        ...input,
+        contextProfile,
+    });
     const detailedScene = sceneResponse.text;
 
-    // 2. Usar la escena detallada para generar los prompts finales específicos de la plataforma
+    // 3. Usar la escena detallada para generar los prompts finales específicos de la plataforma
     const finalPromptsResponse = await finalPromptGenerator({ 
         scene: detailedScene,
     });

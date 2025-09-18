@@ -121,7 +121,7 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
         return;
       }
       
-      const contextProfile = JSON.parse(selectedStyle.styleJson);
+      const contextProfile = JSON.parse(selectedStyle.styleJson as string);
       const imageType = imageTypes.find(it => it.id === parseInt(form.getValues('imageTypeId')));
       
       const result = await generateImageDescription({ 
@@ -148,20 +148,12 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
     setIsGenerating(true);
     setGeneratedPrompts(null);
     try {
-      const selectedStyle = styles.find(s => s.id === parseInt(values.styleId));
-      if (!selectedStyle) {
-        toast.error('Estilo no encontrado');
-        setIsGenerating(false);
-        return;
-      }
-      
-      const contextProfile = JSON.parse(selectedStyle.styleJson);
       const imageType = imageTypes.find(it => it.id === parseInt(values.imageTypeId));
 
       const result = await generateImagePrompt({
         componentType: imageType?.name || 'Unknown',
         userDescription: values.userDescription,
-        contextProfile,
+        styleId: parseInt(values.styleId),
       });
 
       setGeneratedPrompts(result);
