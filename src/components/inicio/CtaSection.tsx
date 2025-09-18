@@ -36,7 +36,7 @@ export function CtaSection() {
                         <div className="md:w-1/2 flex justify-center md:justify-end">
                             <div className="relative w-[300px] h-[225px] md:w-[400px] md:h-[300px] mt-8 md:mt-0">
                                 <Image 
-                                    src="/assets/muebles.png"
+                                    src="/banners/muebles.png"
                                     alt="Muebles modernos"
                                     fill
                                     className="object-contain transform md:scale-125 md:translate-x-10 "
