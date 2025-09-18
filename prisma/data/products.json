@@ -11,8 +11,8 @@
       "rating": 4.5,
       "badge": "Oferta",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:28.776Z",
-      "updatedAt": "2025-09-18T07:50:28.776Z",
+      "createdAt": "2025-09-18T09:57:01.744Z",
+      "updatedAt": "2025-09-18T09:57:01.744Z",
       "categoryId": 8
     },
     {
@@ -26,8 +26,8 @@
       "rating": 4.5,
       "badge": "Nuevo Ingreso",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:29.318Z",
-      "updatedAt": "2025-09-18T07:50:29.318Z",
+      "createdAt": "2025-09-18T09:57:01.966Z",
+      "updatedAt": "2025-09-18T09:57:01.966Z",
       "categoryId": 8
     },
     {
@@ -41,8 +41,8 @@
       "rating": 4.5,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:29.849Z",
-      "updatedAt": "2025-09-18T07:50:29.849Z",
+      "createdAt": "2025-09-18T09:57:02.174Z",
+      "updatedAt": "2025-09-18T09:57:02.174Z",
       "categoryId": 8
     },
     {
@@ -56,8 +56,8 @@
       "rating": 4.5,
       "badge": "Más Vendido",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:30.240Z",
-      "updatedAt": "2025-09-18T07:50:30.240Z",
+      "createdAt": "2025-09-18T09:57:02.373Z",
+      "updatedAt": "2025-09-18T09:57:02.373Z",
       "categoryId": 8
     },
     {
@@ -71,8 +71,8 @@
       "rating": 4.7,
       "badge": "Oferta",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:30.456Z",
-      "updatedAt": "2025-09-18T07:50:30.456Z",
+      "createdAt": "2025-09-18T09:57:02.579Z",
+      "updatedAt": "2025-09-18T09:57:02.579Z",
       "categoryId": 7
     },
     {
@@ -86,8 +86,8 @@
       "rating": 5,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:30.884Z",
-      "updatedAt": "2025-09-18T07:50:30.884Z",
+      "createdAt": "2025-09-18T09:57:02.975Z",
+      "updatedAt": "2025-09-18T09:57:02.975Z",
       "categoryId": 6
     },
     {
@@ -101,8 +101,8 @@
       "rating": 4.6,
       "badge": "Más Vendido",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:31.437Z",
-      "updatedAt": "2025-09-18T07:50:31.437Z",
+      "createdAt": "2025-09-18T09:57:03.143Z",
+      "updatedAt": "2025-09-18T09:57:03.143Z",
       "categoryId": 3
     },
     {
@@ -116,8 +116,8 @@
       "rating": 4.7,
       "badge": "Nuevo Ingreso",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:31.932Z",
-      "updatedAt": "2025-09-18T07:50:31.932Z",
+      "createdAt": "2025-09-18T09:57:03.364Z",
+      "updatedAt": "2025-09-18T09:57:03.364Z",
       "categoryId": 3
     },
     {
@@ -131,8 +131,8 @@
       "rating": 4.9,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:32.278Z",
-      "updatedAt": "2025-09-18T07:50:32.278Z",
+      "createdAt": "2025-09-18T09:57:03.589Z",
+      "updatedAt": "2025-09-18T09:57:03.589Z",
       "categoryId": 8
     },
     {
@@ -146,8 +146,8 @@
       "rating": 4.6,
       "badge": "Exclusivo Online",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:32.766Z",
-      "updatedAt": "2025-09-18T07:50:32.766Z",
+      "createdAt": "2025-09-18T09:57:03.905Z",
+      "updatedAt": "2025-09-18T09:57:03.905Z",
       "categoryId": 3
     },
     {
@@ -161,8 +161,8 @@
       "rating": 4.4,
       "badge": "Oferta",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:33.203Z",
-      "updatedAt": "2025-09-18T07:50:33.203Z",
+      "createdAt": "2025-09-18T09:57:04.181Z",
+      "updatedAt": "2025-09-18T09:57:04.181Z",
       "categoryId": 4
     },
     {
@@ -176,8 +176,8 @@
       "rating": 5,
       "badge": "Más Vendido",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:33.572Z",
-      "updatedAt": "2025-09-18T07:50:33.572Z",
+      "createdAt": "2025-09-18T09:57:04.610Z",
+      "updatedAt": "2025-09-18T09:57:04.610Z",
       "categoryId": 8
     },
     {
@@ -191,8 +191,8 @@
       "rating": 4.9,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:33.934Z",
-      "updatedAt": "2025-09-18T07:50:33.934Z",
+      "createdAt": "2025-09-18T09:57:04.752Z",
+      "updatedAt": "2025-09-18T09:57:04.752Z",
       "categoryId": 3
     },
     {
@@ -206,8 +206,8 @@
       "rating": 5,
       "badge": "Oferta",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:34.278Z",
-      "updatedAt": "2025-09-18T07:50:34.278Z",
+      "createdAt": "2025-09-18T09:57:04.905Z",
+      "updatedAt": "2025-09-18T09:57:04.905Z",
       "categoryId": 8
     },
     {
@@ -221,8 +221,8 @@
       "rating": 4.7,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:34.578Z",
-      "updatedAt": "2025-09-18T07:50:34.578Z",
+      "createdAt": "2025-09-18T09:57:05.040Z",
+      "updatedAt": "2025-09-18T09:57:05.040Z",
       "categoryId": 4
     },
     {
@@ -236,8 +236,8 @@
       "rating": 4.6,
       "badge": "",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:34.855Z",
-      "updatedAt": "2025-09-18T07:50:34.855Z",
+      "createdAt": "2025-09-18T09:57:05.182Z",
+      "updatedAt": "2025-09-18T09:57:05.182Z",
       "categoryId": 5
     },
     {
@@ -251,8 +251,8 @@
       "rating": 4.9,
       "badge": "Oferta",
       "isActive": true,
-      "createdAt": "2025-09-18T07:50:35.091Z",
-      "updatedAt": "2025-09-18T07:50:35.091Z",
+      "createdAt": "2025-09-18T09:57:05.314Z",
+      "updatedAt": "2025-09-18T09:57:05.314Z",
       "categoryId": 2
     }
   ]

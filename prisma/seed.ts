@@ -1,9 +1,7 @@
 
 import { PrismaClient } from '@prisma/client';
-import bcrypt from 'bcryptjs';
 
 // Importar los datos de los archivos JSON
-import usersData from './data/users.json';
 import categoriesData from './data/categorys.json';
 import productsData from './data/products.json';
 import imagetypesData from './data/imagetypes.json';
@@ -15,21 +13,6 @@ const prisma = new PrismaClient();
 async function main() {
   console.log(`Start seeding ...`);
 
-  // 1. Cargar Usuarios (con hash de contraseña)
-  console.log('Seeding users...');
-  for (const user of usersData.users) {
-    const hashedPassword = await bcrypt.hash(user.password, 10);
-    await prisma.user.upsert({
-      where: { email: user.email },
-      update: {},
-      create: {
-        ...user,
-        password: hashedPassword,
-      },
-    });
-  }
-  console.log('Users seeded.');
-  
   // 2. Cargar Tipos de Imagen
   console.log('Seeding image types...');
   for (const imageType of imagetypesData.imagetypes) {
