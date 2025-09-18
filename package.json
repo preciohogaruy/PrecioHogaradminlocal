@@ -1,9 +1,9 @@
 {
-  "name": "nextn",
+  "name": "precio-hogar",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "bunx --bun genkit dev --port 4500",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
     "build": "next build",
@@ -87,11 +87,7 @@
   },
   "trustedDependencies": [
     "@firebase/util",
-    "@prisma/client",
-    "@prisma/engines",
-    "esbuild",
-    "prisma",
     "protobufjs",
-    "sharp"
+    "unrs-resolver"
   ]
 }

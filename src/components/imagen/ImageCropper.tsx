@@ -84,7 +84,7 @@ export default function ImageCropper({
           unit: '%',
           width: 90,
         },
-        16 / 9, // O un aspect ratio por defecto, o dejarlo libre
+        1,
         width,
         height
       ),
@@ -115,6 +115,7 @@ export default function ImageCropper({
           <ReactCrop
             crop={crop}
             onChange={(c) => setCrop(c)}
+            aspect={1}
             className="max-h-[70vh]"
           >
             <img ref={imgRef} src={imageSrc} onLoad={onImageLoad} alt="Recortar" />
