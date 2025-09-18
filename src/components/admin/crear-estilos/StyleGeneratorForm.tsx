@@ -68,8 +68,8 @@ export function StyleGeneratorForm({ onAnalysisComplete, analysisResult }: Style
       const imageDataUri = await fileToDataUri(values.image);
       const result = await analyzeImageStyle({ imageDataUri });
       
-      if (result.output) {
-        onAnalysisComplete(result.output);
+      if (result) {
+        onAnalysisComplete(result);
         toast.success('Análisis Completado', {
           description: 'Se ha extraído el perfil de estilo de la imagen.',
         });
