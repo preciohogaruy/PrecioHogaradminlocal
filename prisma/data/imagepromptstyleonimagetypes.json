@@ -1,0 +1,46 @@
+{
+  "imagepromptstyleonimagetypes": [
+    {
+      "styleId": 2,
+      "imageTypeId": 1,
+      "assignedAt": "2025-09-18T08:13:22.280Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 3,
+      "imageTypeId": 2,
+      "assignedAt": "2025-09-18T08:28:47.296Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 4,
+      "imageTypeId": 3,
+      "assignedAt": "2025-09-18T08:29:28.315Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 5,
+      "imageTypeId": 1,
+      "assignedAt": "2025-09-18T08:30:41.825Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 6,
+      "imageTypeId": 5,
+      "assignedAt": "2025-09-18T08:31:54.822Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 7,
+      "imageTypeId": 6,
+      "assignedAt": "2025-09-18T08:33:13.838Z",
+      "assignedBy": null
+    },
+    {
+      "styleId": 8,
+      "imageTypeId": 7,
+      "assignedAt": "2025-09-18T08:34:02.427Z",
+      "assignedBy": null
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -11,23 +12,22 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { toast } from 'sonner';
 import { generateImagePrompt, type GenerateImagePromptOutput } from '@/ai/flows/generate-image-prompt-flow';
 import { generateImageDescription } from '@/ai/flows/generate-description-flow';
-import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone } from 'lucide-react';
+import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone, BookOpen } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
-import profiles from '@/ai/flows/image-prompt-profiles.json';
+import type { ImagePromptStyle } from '@prisma/client';
 
 const promptFormSchema = z.object({
-  componentType: z.string().min(1, 'Debes seleccionar un componente.'),
+  styleId: z.string().min(1, 'Debes seleccionar un perfil de estilo.'),
   userDescription: z.string().min(10, 'La descripción debe tener al menos 10 caracteres.'),
-  resolution: z.string().optional(),
-  aspectRatio: z.string().optional(),
+  componentType: z.string().optional().default('Product Hero'), // Default value
 });
 
 type PromptFormValues = z.infer<typeof promptFormSchema>;
 
-// Cargar los perfiles una vez
-const loadedProfiles = profiles as Record<string, any>;
-const componentTypes = Object.keys(loadedProfiles);
+interface PromptGeneratorFormProps {
+  styles: ImagePromptStyle[];
+}
 
 const colorPalette = [
     { name: "Naranja Vibrante", value: "hsl(35, 100%, 58%)" },
@@ -36,7 +36,7 @@ const colorPalette = [
     { name: "Blancos y Grises Claros", value: "hsl(210, 40%, 98%)" },
 ];
 
-export function PromptGeneratorForm() {
+export function PromptGeneratorForm({ styles }: PromptGeneratorFormProps) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [generatedPrompts, setGeneratedPrompts] = useState<GenerateImagePromptOutput | null>(null);
@@ -45,23 +45,33 @@ export function PromptGeneratorForm() {
   const form = useForm<PromptFormValues>({
     resolver: zodResolver(promptFormSchema),
     defaultValues: {
-      componentType: '',
+      styleId: '',
       userDescription: '',
-      resolution: 'none',
-      aspectRatio: 'none',
+      componentType: 'Product Hero',
     },
   });
 
   const handleSuggestDescription = async () => {
-    const componentType = form.getValues('componentType');
-    if (!componentType) {
-      form.setError('componentType', { message: 'Selecciona un componente primero.' });
+    const styleId = form.getValues('styleId');
+    if (!styleId) {
+      form.setError('styleId', { message: 'Selecciona un perfil de estilo primero.' });
       return;
     }
     setIsSuggesting(true);
     try {
-      const contextProfile = loadedProfiles[componentType] || loadedProfiles["Default"];
-      const result = await generateImageDescription({ componentType, contextProfile });
+      const selectedStyle = styles.find(s => s.id === parseInt(styleId));
+      if (!selectedStyle) {
+        toast.error('Estilo no encontrado');
+        return;
+      }
+      
+      const contextProfile = JSON.parse(selectedStyle.styleJson);
+      
+      const result = await generateImageDescription({ 
+        componentType: form.getValues('componentType') || 'Unknown', 
+        contextProfile 
+      });
+
       form.setValue('userDescription', result.description);
       form.clearErrors('userDescription');
       toast.success('Sugerencia Lista', {
@@ -81,18 +91,18 @@ export function PromptGeneratorForm() {
     setIsGenerating(true);
     setGeneratedPrompts(null);
     try {
-      // Filtrar valores opcionales que son 'none'
-      const optionalValues: { resolution?: string; aspectRatio?: string } = {};
-      if (values.resolution && values.resolution !== 'none') {
-        optionalValues.resolution = values.resolution;
+      const selectedStyle = styles.find(s => s.id === parseInt(values.styleId));
+      if (!selectedStyle) {
+        toast.error('Estilo no encontrado');
+        return;
       }
-      if (values.aspectRatio && values.aspectRatio !== 'none') {
-        optionalValues.aspectRatio = values.aspectRatio;
-      }
+      
+      const contextProfile = JSON.parse(selectedStyle.styleJson);
 
       const result = await generateImagePrompt({
-        ...values,
-        ...optionalValues
+        componentType: values.componentType || 'Unknown',
+        userDescription: values.userDescription,
+        contextProfile,
       });
 
       setGeneratedPrompts(result);
@@ -125,27 +135,27 @@ export function PromptGeneratorForm() {
                         <Milestone className="w-6 h-6 text-primary"/>
                         <CardTitle>Paso 1: Describe tu Idea</CardTitle>
                     </div>
-                    <CardDescription>Selecciona un componente, describe la imagen que tienes en mente (o deja que la IA te ayude) y ajusta los detalles técnicos.</CardDescription>
+                    <CardDescription>Selecciona un perfil de estilo, describe la imagen que tienes en mente (o deja que la IA te ayude) y genera los prompts.</CardDescription>
                 </CardHeader>
                 <CardContent>
                     <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                         <FormField
                             control={form.control}
-                            name="componentType"
+                            name="styleId"
                             render={({ field }) => (
                                 <FormItem>
-                                <FormLabel>Componente del Proyecto *</FormLabel>
+                                <FormLabel>Perfil de Estilo *</FormLabel>
                                 <Select onValueChange={field.onChange} defaultValue={field.value}>
                                     <FormControl>
                                     <SelectTrigger>
-                                        <SelectValue placeholder="Selecciona un componente o escena" />
+                                        <SelectValue placeholder="Selecciona un perfil de estilo guardado" />
                                     </SelectTrigger>
                                     </FormControl>
                                     <SelectContent>
-                                    {componentTypes.map((type) => (
-                                        <SelectItem key={type} value={type}>
-                                        {type}
+                                    {styles.map((style) => (
+                                        <SelectItem key={style.id} value={String(style.id)}>
+                                        {style.name}
                                         </SelectItem>
                                     ))}
                                     </SelectContent>
@@ -167,7 +177,7 @@ export function PromptGeneratorForm() {
                                         variant="ghost" 
                                         size="sm" 
                                         onClick={handleSuggestDescription}
-                                        disabled={isSuggesting}
+                                        disabled={isSuggesting || !form.watch('styleId')}
                                         className="text-primary hover:bg-primary/10"
                                     >
                                         {isSuggesting ? <Loader2 className="w-4 h-4 animate-spin"/> : <Sparkles className="w-4 h-4" />}
@@ -181,57 +191,6 @@ export function PromptGeneratorForm() {
                                 </FormItem>
                             )}
                         />
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                          <FormField
-                            control={form.control}
-                            name="resolution"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Resolución (Opcional)</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                  <FormControl>
-                                    <SelectTrigger>
-                                      <SelectValue placeholder="Predeterminada" />
-                                    </SelectTrigger>
-                                  </FormControl>
-                                  <SelectContent>
-                                    <SelectItem value="none">Predeterminada</SelectItem>
-                                    <SelectItem value="1920x1080">1920x1080 (Full HD)</SelectItem>
-                                    <SelectItem value="3840x2160">3840x2160 (4K)</SelectItem>
-                                    <SelectItem value="1024x1024">1024x1024 (Cuadrado)</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                          <FormField
-                            control={form.control}
-                            name="aspectRatio"
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormLabel>Aspect Ratio (Opcional)</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                  <FormControl>
-                                    <SelectTrigger>
-                                      <SelectValue placeholder="Predeterminado" />
-                                    </SelectTrigger>
-                                  </FormControl>
-                                  <SelectContent>
-                                    <SelectItem value="none">Predeterminado</SelectItem>
-                                    <SelectItem value="16:9">16:9 (Widescreen)</SelectItem>
-                                    <SelectItem value="1:1">1:1 (Cuadrado)</SelectItem>
-                                    <SelectItem value="4:3">4:3 (Estándar)</SelectItem>
-                                    <SelectItem value="9:16">9:16 (Vertical)</SelectItem>
-                                  </SelectContent>
-                                </Select>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-
 
                         <div className="flex justify-end pt-4 border-t">
                         <Button
@@ -354,8 +313,11 @@ export function PromptGeneratorForm() {
 
         <Card className="h-fit">
             <CardHeader>
-                <CardTitle>Paleta de Colores</CardTitle>
-                <CardDescription>La IA usará estos colores como base para generar las imágenes.</CardDescription>
+                <div className="flex items-center gap-3">
+                    <BookOpen className="w-5 h-5 text-primary"/>
+                    <CardTitle>Guía de Colores</CardTitle>
+                </div>
+                <CardDescription>La IA usará estos colores de la marca como base para generar las imágenes.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
                 {colorPalette.map(color => (

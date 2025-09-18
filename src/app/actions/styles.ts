@@ -2,6 +2,7 @@
 'use server';
 
 import prisma from '@/lib/db';
+import type { ImagePromptStyle } from '@prisma/client';
 import { Prisma } from '@prisma/client';
 import { revalidatePath } from 'next/cache';
 
@@ -54,5 +55,40 @@ export async function createStyle(formData: FormData) {
             success: false,
             error: 'No se pudo guardar el estilo. Por favor, inténtelo de nuevo más tarde.'
         };
+    }
+}
+
+export async function getImagePromptStyles(): Promise<ImagePromptStyle[]> {
+    try {
+        const styles = await prisma.imagePromptStyle.findMany({
+            orderBy: {
+                name: 'asc'
+            }
+        });
+        return styles;
+    } catch (error) {
+        console.error("Error fetching image prompt styles:", error);
+        return [];
+    }
+}
+
+export async function getStylesByImageType(imageTypeId: number): Promise<ImagePromptStyle[]> {
+    try {
+        const styles = await prisma.imagePromptStyle.findMany({
+            where: {
+                imageTypes: {
+                    some: {
+                        imageTypeId: imageTypeId
+                    }
+                }
+            },
+            orderBy: {
+                name: 'asc'
+            }
+        });
+        return styles;
+    } catch (error) {
+        console.error("Error fetching styles by image type:", error);
+        return [];
     }
 }

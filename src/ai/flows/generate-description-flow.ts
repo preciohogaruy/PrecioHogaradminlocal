@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Un agente de IA para generar descripciones de imágenes.
@@ -16,7 +17,7 @@ const ImagePromptProfileSchema = z.record(z.any());
 
 const GenerateImageDescriptionInputSchema = z.object({
   componentType: z.string().describe('El componente o tipo de escena para la que se necesita la imagen (ej: Hero Section, Product Card).'),
-  contextProfile: ImagePromptProfileSchema.describe('El perfil de contexto creativo que guía a la IA.'),
+  contextProfile: ImagePromptProfileSchema.describe('El perfil de contexto creativo que guía a la IA, obtenido de la base de datos.'),
 });
 export type GenerateImageDescriptionInput = z.infer<typeof GenerateImageDescriptionInputSchema>;
 
@@ -36,22 +37,12 @@ const descriptionGeneratorPrompt = ai.definePrompt({
   prompt: `Eres un director de arte para la tienda de e-commerce "PrecioHogar".
 Tu tarea es generar una idea de imagen creativa y concisa (máximo 30 palabras) para un componente específico, basándote en un brief creativo.
 
-**BRIEF CREATIVO:**
-{{#if contextProfile.escena_ilustrada}}
-- **Estilo de Ilustración:** "{{contextProfile.escena_ilustrada.estilo}}".
-- **Concepto:** Describe una escena con el personaje "{{contextProfile.escena_ilustrada.sujeto_principal.descripcion}}" en un entorno amigable y moderno.
-{{else}}
+**BRIEF CREATIVO (Perfil de Estilo):**
 - **Estilo y Atmósfera:** Apunta a un estilo "{{contextProfile.style}}" y una atmósfera "{{contextProfile.mood}}".
-{{#if contextProfile.products_showcased.length}}
-- **Productos a mostrar:** La imagen debe incluir: {{#each contextProfile.products_showcased}}{{{this}}}{{#unless @last}}, {{/unless}}{{/each}}.
-{{else}}
-  {{#if contextProfile.products_showcased}}
-- **Productos a mostrar:** La imagen debe incluir una selección de productos del catálogo de la tienda.
-  {{/if}}
-{{/if}}
-{{#if contextProfile.offer}}
-- **Promoción:** La imagen debe evocar la oferta "{{contextProfile.offer.discount}}".
-{{/if}}
+- **Composición:** Utiliza una composición del tipo "{{contextProfile.composition}}".
+- **Iluminación:** La iluminación debe ser "{{contextProfile.lighting}}".
+{{#if contextProfile.extras}}
+- **Detalles Adicionales:** {{contextProfile.extras}}.
 {{/if}}
 
 **Componente de la Aplicación:** {{{componentType}}}

@@ -1,0 +1,53 @@
+{
+  "imagepromptstyles": [
+    {
+      "id": 2,
+      "createdAt": "2025-09-18T08:13:22.280Z",
+      "updatedAt": "2025-09-18T08:13:22.280Z",
+      "name": "Hero con logo",
+      "styleJson": "{\r\n  \"style\": \"Minimalista y moderno con elementos de fotografía de producto\",\r\n  \"composition\": \"Disposición horizontal de objetos en la parte inferior de la imagen con mucho espacio negativo en la parte superior, equilibrada con el logotipo y elementos gráficos sutiles. La composición es limpia y centrada para los elementos clave.\",\r\n  \"lighting\": \"Iluminación de estudio clara y direccional que crea sombras nítidas y definidas de los objetos y un patrón de sombra de ventana en la pared de fondo, simulando luz natural indirecta.\",\r\n  \"mood\": \"Fresco, tranquilo y ordenado, con un toque contemporáneo y profesional.\",\r\n  \"extras\": \"Predominio de una paleta de colores fríos (tonos de azul, blanco, verde suave y gris), uso de texturas suaves (tela, planta) junto con superficies lisas. Elementos gráficos sutiles como hexágonos y líneas añaden un toque digital moderno.\"\r\n}"
+    },
+    {
+      "id": 3,
+      "createdAt": "2025-09-18T08:28:47.296Z",
+      "updatedAt": "2025-09-18T08:28:47.296Z",
+      "name": "Fondo",
+      "styleJson": "{\r\n  \"style\": \"Minimalista y abstracto, arte digital\",\r\n  \"composition\": \"Gradiente diagonal que llena el encuadre, sin elementos definidos\",\r\n  \"lighting\": \"Luz gradualmente transicional e infusa, sin fuentes de luz externas discernibles\",\r\n  \"mood\": \"Vibrante, moderno y sereno, con una sensación de calidez y frescura\",\r\n  \"extras\": \"Paleta de colores complementarios (naranja y azul) con una textura sutil de grano digital\"\r\n}"
+    },
+    {
+      "id": 4,
+      "createdAt": "2025-09-18T08:29:28.315Z",
+      "updatedAt": "2025-09-18T08:29:28.315Z",
+      "name": "Default",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto profesional para e-commerce\",\r\n  \"composition\": \"Composición limpia y centrada, con espacio negativo\",\r\n  \"lighting\": \"Iluminación de estudio brillante y uniforme, sin sombras duras\",\r\n  \"mood\": \"Moderno, limpio y aspiracional\",\r\n  \"extras\": \"Fondos de colores sólidos o degradados sutiles que complementen el producto\"\r\n}"
+    },
+    {
+      "id": 5,
+      "createdAt": "2025-09-18T08:30:41.825Z",
+      "updatedAt": "2025-09-18T08:30:41.825Z",
+      "name": "Hero Section",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de estilo de vida cinematográfica y de alta calidad\",\r\n  \"composition\": \"Regla de los tercios, con el producto como punto focal pero en un contexto de uso\",\r\n  \"lighting\": \"Luz natural suave y difusa (ej. luz de ventana) o luz dorada del atardecer\",\r\n  \"mood\": \"Inspirador, cálido y acogedor\",\r\n  \"extras\": \"Lente de enfoque suave (bokeh) para desenfocar el fondo y resaltar el producto\"\r\n}"
+    },
+    {
+      "id": 6,
+      "createdAt": "2025-09-18T08:31:54.822Z",
+      "updatedAt": "2025-09-18T08:31:54.822Z",
+      "name": "Product Card",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto profesional sobre fondo neutro\",\r\n  \"composition\": \"Producto centrado, ocupando aproximadamente el 70-80% del encuadre\",\r\n  \"lighting\": \"Iluminación de estudio brillante y uniforme para mostrar detalles\",\r\n  \"mood\": \"Limpio, claro y directo\",\r\n  \"extras\": \"Sombra proyectada suave para dar profundidad\"\r\n}"
+    },
+    {
+      "id": 7,
+      "createdAt": "2025-09-18T08:33:13.838Z",
+      "updatedAt": "2025-09-18T08:33:13.838Z",
+      "name": "Category Banner",
+      "styleJson": "{\r\n  \"style\": \"Composición de productos estilo 'flat lay' o bodegón moderno\",\r\n  \"composition\": \"Vista cenital (desde arriba) o en perspectiva isométrica\",\r\n  \"lighting\": \"Iluminación brillante y uniforme\",\r\n  \"mood\": \"Organizado, vibrante y atractivo\",\r\n  \"extras\": \"Los productos deben estar dispuestos de forma artística, se pueden incluir elementos decorativos que refuercen la categoría\"\r\n}"
+    },
+    {
+      "id": 8,
+      "createdAt": "2025-09-18T08:34:02.427Z",
+      "updatedAt": "2025-09-18T08:34:02.427Z",
+      "name": "Hero sin logo",
+      "styleJson": "{\r\n  \"style\": \"Digital y tecnológico, abstracto y moderno\",\r\n  \"composition\": \"Fondo degradado horizontal con elementos geométricos (hexágonos y líneas) distribuidos sutilmente en las esquinas, creando un equilibrio visual asimétrico.\",\r\n  \"lighting\": \"Luz digital uniforme con un degradado de color suave que transiciona de tonos cálidos a fríos.\",\r\n  \"mood\": \"Profesional, sereno y futurista, con un toque de innovación y calma.\",\r\n  \"extras\": \"Paleta de colores que transiciona del naranja/marrón al azul/turquesa, y patrones de hexágonos interconectados que sugieren redes o estructuras moleculares.\"\r\n}"
+    }
+  ]
+}

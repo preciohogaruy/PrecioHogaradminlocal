@@ -1,6 +1,10 @@
-import { PromptGeneratorForm } from '@/components/admin/crear-prompt/PromptGeneratorForm';
 
-export default function CreatePromptPage() {
+import { PromptGeneratorForm } from '@/components/admin/crear-prompt/PromptGeneratorForm';
+import { getImagePromptStyles } from '@/app/actions/styles';
+
+export default async function CreatePromptPage() {
+  const styles = await getImagePromptStyles();
+  
   return (
     <div className="max-w-4xl mx-auto">
         <header className="mb-8 text-center">
@@ -8,10 +12,10 @@ export default function CreatePromptPage() {
                 Generador de Prompts con IA
             </h1>
             <p className="mt-4 text-lg text-muted-foreground">
-                Crea prompts optimizados para generar imágenes consistentes con la identidad visual de tu marca.
+                Crea prompts optimizados para generar imágenes consistentes con la identidad visual de tu marca, basándote en perfiles de estilo predefinidos.
             </p>
         </header>
-        <PromptGeneratorForm />
+        <PromptGeneratorForm styles={styles} />
     </div>
   );
 }

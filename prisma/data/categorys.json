@@ -3,66 +3,50 @@
     {
       "id": 1,
       "name": "Baño",
-      "description": "Accesorios, organización y productos.",
       "tag": "BAN",
-      "createdAt": "2025-09-18T02:47:09.145Z",
-      "updatedAt": "2025-09-18T02:47:09.145Z"
+      "description": "Accesorios, organización y productos."
     },
     {
       "id": 2,
       "name": "Dormitorio",
-      "description": "Ropa de cama, almohadas y decoración.",
       "tag": "DOR",
-      "createdAt": "2025-09-18T02:47:09.442Z",
-      "updatedAt": "2025-09-18T02:47:09.442Z"
+      "description": "Ropa de cama, almohadas y decoración."
     },
     {
       "id": 3,
       "name": "Herramientas",
-      "description": "Las mejores herramientas para tus proyectos.",
       "tag": "HER",
-      "createdAt": "2025-09-18T02:47:09.580Z",
-      "updatedAt": "2025-09-18T02:47:09.580Z"
+      "description": "Las mejores herramientas para tus proyectos."
     },
     {
       "id": 4,
       "name": "Otros",
-      "description": "Descubre una variedad de productos.",
       "tag": "OTR",
-      "createdAt": "2025-09-18T02:47:09.750Z",
-      "updatedAt": "2025-09-18T02:47:09.750Z"
+      "description": "Descubre una variedad de productos."
     },
     {
       "id": 5,
       "name": "Cuidado Personal",
-      "description": "Productos para tu bienestar y belleza.",
       "tag": "CPE",
-      "createdAt": "2025-09-18T02:47:09.848Z",
-      "updatedAt": "2025-09-18T02:47:09.848Z"
+      "description": "Productos para tu bienestar y belleza."
     },
     {
       "id": 6,
       "name": "Hogar",
-      "description": "Todo lo que necesitas para tu casa.",
       "tag": "HOG",
-      "createdAt": "2025-09-18T02:47:10.002Z",
-      "updatedAt": "2025-09-18T02:47:10.002Z"
+      "description": "Todo lo que necesitas para tu casa."
     },
     {
       "id": 7,
       "name": "Cocina",
-      "description": "Electrodomésticos, utensilios y accesorios.",
       "tag": "COC",
-      "createdAt": "2025-09-18T02:47:10.180Z",
-      "updatedAt": "2025-09-18T02:47:10.180Z"
+      "description": "Electrodomésticos, utensilios y accesorios."
     },
     {
       "id": 8,
       "name": "Tecnologia",
-      "description": "Lo último en tecnología y gadgets.",
       "tag": "TEC",
-      "createdAt": "2025-09-18T02:47:10.376Z",
-      "updatedAt": "2025-09-18T02:47:10.376Z"
+      "description": "Lo último en tecnología y gadgets."
     }
   ]
 }

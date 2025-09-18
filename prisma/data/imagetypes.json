@@ -1,0 +1,28 @@
+{
+  "imagetypes": [
+    {
+      "id": 1,
+      "name": "Hero Section"
+    },
+    {
+      "id": 2,
+      "name": "Fondo"
+    },
+    {
+      "id": 3,
+      "name": "Default"
+    },
+    {
+      "id": 5,
+      "name": "Product Card"
+    },
+    {
+      "id": 6,
+      "name": "Category Banner"
+    },
+    {
+      "id": 7,
+      "name": "Hero sin logo"
+    }
+  ]
+}
