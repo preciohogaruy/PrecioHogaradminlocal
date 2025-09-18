@@ -1,44 +1,68 @@
 {
   "categorys": [
     {
+      "id": 1,
       "name": "Baño",
       "description": "Accesorios, organización y productos.",
-      "tag": "BAN"
+      "tag": "BAN",
+      "createdAt": "2025-09-18T02:47:09.145Z",
+      "updatedAt": "2025-09-18T02:47:09.145Z"
     },
     {
+      "id": 2,
       "name": "Dormitorio",
       "description": "Ropa de cama, almohadas y decoración.",
-      "tag": "DOR"
+      "tag": "DOR",
+      "createdAt": "2025-09-18T02:47:09.442Z",
+      "updatedAt": "2025-09-18T02:47:09.442Z"
     },
     {
+      "id": 3,
       "name": "Herramientas",
       "description": "Las mejores herramientas para tus proyectos.",
-      "tag": "HER"
+      "tag": "HER",
+      "createdAt": "2025-09-18T02:47:09.580Z",
+      "updatedAt": "2025-09-18T02:47:09.580Z"
     },
     {
+      "id": 4,
       "name": "Otros",
       "description": "Descubre una variedad de productos.",
-      "tag": "OTR"
+      "tag": "OTR",
+      "createdAt": "2025-09-18T02:47:09.750Z",
+      "updatedAt": "2025-09-18T02:47:09.750Z"
     },
     {
+      "id": 5,
       "name": "Cuidado Personal",
       "description": "Productos para tu bienestar y belleza.",
-      "tag": "CPE"
+      "tag": "CPE",
+      "createdAt": "2025-09-18T02:47:09.848Z",
+      "updatedAt": "2025-09-18T02:47:09.848Z"
     },
     {
+      "id": 6,
       "name": "Hogar",
       "description": "Todo lo que necesitas para tu casa.",
-      "tag": "HOG"
+      "tag": "HOG",
+      "createdAt": "2025-09-18T02:47:10.002Z",
+      "updatedAt": "2025-09-18T02:47:10.002Z"
     },
     {
+      "id": 7,
       "name": "Cocina",
       "description": "Electrodomésticos, utensilios y accesorios.",
-      "tag": "COC"
+      "tag": "COC",
+      "createdAt": "2025-09-18T02:47:10.180Z",
+      "updatedAt": "2025-09-18T02:47:10.180Z"
     },
     {
+      "id": 8,
       "name": "Tecnologia",
       "description": "Lo último en tecnología y gadgets.",
-      "tag": "TEC"
+      "tag": "TEC",
+      "createdAt": "2025-09-18T02:47:10.376Z",
+      "updatedAt": "2025-09-18T02:47:10.376Z"
     }
   ]
 }
