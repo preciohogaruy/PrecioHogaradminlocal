@@ -1,3 +1,32 @@
 {
-  "imagepromptstyles": []
+  "imagepromptstyles": [
+    {
+      "id": 1,
+      "createdAt": "2025-09-18T10:18:49.721Z",
+      "updatedAt": "2025-09-18T10:18:49.721Z",
+      "name": "Producto fondo ",
+      "styleJson": "{\r\n  \"style\": \"Retrofuturista, Vaporwave, Digital Abstracto\",\r\n  \"composition\": \"Composición descentrada con una esfera grande y luminosa como punto focal principal, y una cuadrícula de perspectiva que se extiende desde el primer plano, creando profundidad.\",\r\n  \"lighting\": \"Iluminación de neón y auto-luminiscente, con un resplandor difuso que emana de la esfera y las líneas de la cuadrícula, creando un efecto de brillo artificial.\",\r\n  \"mood\": \"Nostálgico, futurista, etéreo y sereno, con una sensación de espacio digital o virtual.\",\r\n  \"extras\": \"Paleta de colores dominada por tonos morados profundos, azules eléctricos y cian neón brillante. Incorpora un patrón de cuadrícula de perspectiva y una sutil textura de líneas horizontales tipo 'scanline' en el fondo para un efecto retro-digital.\"\r\n}"
+    },
+    {
+      "id": 2,
+      "createdAt": "2025-09-18T10:21:59.292Z",
+      "updatedAt": "2025-09-18T10:21:59.292Z",
+      "name": "Banner ",
+      "styleJson": "{\r\n  \"style\": \"Arte digital abstracto y moderno\",\r\n  \"composition\": \"Composición fluida y equilibrada con ondas entrelazadas que se extienden a lo largo del marco horizontal\",\r\n  \"lighting\": \"Iluminación suave y difusa inherente al gradiente de color, creando un resplandor etéreo\",\r\n  \"mood\": \"Sereno, sofisticado y armonioso, transmitiendo una sensación de calma dinámica\",\r\n  \"extras\": \"Paleta de colores complementarios que transiciona suavemente de tonos cálidos (naranja) a fríos (azul verdoso); uso de líneas finas y etéreas que generan movimiento y profundidad\"\r\n}"
+    },
+    {
+      "id": 3,
+      "createdAt": "2025-09-18T10:24:45.359Z",
+      "updatedAt": "2025-09-18T10:24:45.359Z",
+      "name": "Banner de Ofertas",
+      "styleJson": "{\r\n  \"style\": \"Diseño gráfico dinámico que combina fotografía de producto con elementos gráficos llamativos\",\r\n  \"composition\": \"Varios productos populares de diferentes categorías (un electrodoméstico, un mueble) colocados en un ángulo diagonal con una etiqueta de descuento grande superpuesta\",\r\n  \"lighting\": \"Iluminación de alto contraste sobre los productos para que resalten del fondo\",\r\n  \"mood\": \"Energético, emocionante y urgente\",\r\n  \"extras\": \"Uso prominente del color de la marca (#2563eb) en el fondo o en las formas gráficas. Tipografía grande y audaz para 'OFERTAS'.\"\r\n}"
+    },
+    {
+      "id": 4,
+      "createdAt": "2025-09-18T10:25:10.922Z",
+      "updatedAt": "2025-09-18T10:25:10.922Z",
+      "name": "Hero Banner de Inicio",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de interiorismo, estilo escandinavo moderno y luminoso\",\r\n  \"composition\": \"Plano general de un salón-comedor de concepto abierto, limpio y ordenado, mostrando diversos productos (sofá, lámpara, mesa, decoración)\",\r\n  \"lighting\": \"Luz natural brillante y suave que entra por grandes ventanales, creando un ambiente acogedor\",\r\n  \"mood\": \"Aspiracional pero alcanzable, familiar, fresco y confiable\",\r\n  \"extras\": \"Toques de color azul (#2563eb) en cojines o elementos decorativos para alinear con la marca. Plantas de interior para añadir vida.\"\r\n}"
+    }
+  ]
 }

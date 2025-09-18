@@ -6,13 +6,15 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { generateImagePrompt, type GenerateImagePromptOutput } from '@/ai/flows/generate-image-prompt-flow';
 import { generateImageDescription } from '@/ai/flows/generate-description-flow';
-import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone, BookOpen } from 'lucide-react';
+import { saveGeneratedPrompt } from '@/app/actions/prompts';
+import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone, BookOpen, Save } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ImagePromptStyle, ImageType } from '@prisma/client';
@@ -26,6 +28,11 @@ const promptFormSchema = z.object({
 });
 
 type PromptFormValues = z.infer<typeof promptFormSchema>;
+
+const savePromptFormSchema = z.object({
+    name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
+});
+type SavePromptFormValues = z.infer<typeof savePromptFormSchema>;
 
 interface PromptGeneratorFormProps {
   initialStyles: ImagePromptStyle[];
@@ -41,6 +48,7 @@ const colorPalette = [
 export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps) {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
   const [generatedPrompts, setGeneratedPrompts] = useState<GenerateImagePromptOutput | null>(null);
   const [copiedStates, setCopiedStates] = useState<{ [key: string]: boolean }>({});
   
@@ -56,6 +64,13 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
       imageTypeId: '',
       styleId: '',
       userDescription: '',
+    },
+  });
+
+  const saveForm = useForm<SavePromptFormValues>({
+    resolver: zodResolver(savePromptFormSchema),
+    defaultValues: {
+      name: '',
     },
   });
 
@@ -159,6 +174,34 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
       setIsGenerating(false);
     }
   };
+
+  const onSaveSubmit = async (values: SavePromptFormValues) => {
+    if (!generatedPrompts) {
+        toast.error('No hay prompts generados para guardar.');
+        return;
+    }
+    setIsSaving(true);
+    const formData = new FormData();
+    formData.append('name', values.name);
+    formData.append('imageTypeId', form.getValues('imageTypeId'));
+    formData.append('styleId', form.getValues('styleId'));
+    formData.append('userDescription', form.getValues('userDescription'));
+    formData.append('geminiPrompt', generatedPrompts.geminiPrompt);
+    formData.append('whiskPrompt', generatedPrompts.whiskPrompt);
+
+    const result = await saveGeneratedPrompt(formData);
+
+    if (result.success) {
+        toast.success('Prompt guardado exitosamente');
+        saveForm.reset();
+        // Opcional: limpiar todo el formulario
+        // form.reset();
+        // setGeneratedPrompts(null);
+    } else {
+        toast.error('Error al guardar', { description: result.error });
+    }
+    setIsSaving(false);
+  }
 
   const handleCopy = (key: string, text: string) => {
     if (!text) return;
@@ -320,7 +363,7 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
                                     <Milestone className="w-6 h-6 text-green-600"/>
                                     <CardTitle className="text-green-900 dark:text-green-300">Paso 2: Prompts Generados</CardTitle>
                                 </div>
-                                <CardDescription className="text-green-800 dark:text-green-400">Aquí están los prompts optimizados para cada plataforma. ¡Listos para copiar y usar!</CardDescription>
+                                <CardDescription className="text-green-800 dark:text-green-400">Aquí están los prompts optimizados. ¡Listos para copiar o guardar!</CardDescription>
                             </CardHeader>
                         </Card>
 
@@ -375,6 +418,41 @@ export function PromptGeneratorForm({ initialStyles }: PromptGeneratorFormProps)
                                         {copiedStates['Whisk'] ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
                                     </Button>
                                 </div>
+                            </CardContent>
+                        </Card>
+
+                        <Card>
+                            <CardHeader>
+                                 <div className="flex items-center gap-3">
+                                    <Save className="w-6 h-6 text-primary"/>
+                                    <CardTitle>Paso 3: Guardar Prompt</CardTitle>
+                                </div>
+                                <CardDescription>Dale un nombre a este conjunto de prompts para guardarlo en tu base de datos.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Form {...saveForm}>
+                                    <form onSubmit={saveForm.handleSubmit(onSaveSubmit)} className="space-y-4">
+                                        <FormField
+                                            control={saveForm.control}
+                                            name="name"
+                                            render={({ field }) => (
+                                                <FormItem>
+                                                <FormLabel>Nombre del Prompt *</FormLabel>
+                                                <FormControl>
+                                                    <Input placeholder="Ej: Prompt para Banner de Herramientas" {...field} />
+                                                </FormControl>
+                                                <FormMessage />
+                                                </FormItem>
+                                            )}
+                                        />
+                                        <div className="flex justify-end">
+                                            <Button type="submit" disabled={isSaving}>
+                                                {isSaving ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Save className="w-4 h-4 mr-2" />}
+                                                {isSaving ? 'Guardando...' : 'Guardar Prompt'}
+                                            </Button>
+                                        </div>
+                                    </form>
+                                </Form>
                             </CardContent>
                         </Card>
                     </motion.div>

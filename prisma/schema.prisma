@@ -2,19 +2,21 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
+  provider     = "mysql"
+  url          = env("DATABASE_URL")
+  relationMode = "prisma"
 }
+
 
 model User {
   id            Int      @id @default(autoincrement())
   email         String   @unique
-  name          String
+  name          String?
   password      String
   phone         String?
   address       String?
@@ -23,55 +25,74 @@ model User {
   updatedAt     DateTime @updatedAt
 }
 
+model Category {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  description String?
+  tag         String    @unique @db.Char(3)
+  products    Product[]
+}
+
 model Product {
   id          Int      @id @default(autoincrement())
   productId   String   @unique
   title       String
-  description String?
+  description String   @db.Text
   price       Float
   quantity    Int
-  image       String?
+  image       String?  @db.Text
   rating      Float    @default(0)
-  badge       String?
+  badge       String   @default("")
   isActive    Boolean  @default(true)
+  category    Category @relation(fields: [categoryId], references: [id])
+  categoryId  Int
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  categoryId  Int
-  category    Category @relation(fields: [categoryId], references: [id])
 
   @@index([categoryId])
 }
 
-model Category {
-  id          Int       @id @default(autoincrement())
-  name        String    @unique
-  tag         String    @unique
-  description String?
-  products    Product[]
+model ImageType {
+  id                Int                               @id @default(autoincrement())
+  name              String                            @unique
+  styles            ImagePromptStyleOnImageType[]
+  generatedPrompts  GeneratedPrompt[]
 }
 
 model ImagePromptStyle {
-  id         Int                           @id @default(autoincrement())
-  createdAt  DateTime                      @default(now())
-  updatedAt  DateTime                      @updatedAt
-  name       String                        @unique
-  styleJson  Json
-  imageTypes ImagePromptStyleOnImageType[]
-}
+  id             Int                               @id @default(autoincrement())
+  name           String                            @unique
+  styleJson      Json
+  imageTypes     ImagePromptStyleOnImageType[]
+  generatedPrompts GeneratedPrompt[]
 
-model ImageType {
-  id     Int                           @id @default(autoincrement())
-  name   String                        @unique
-  styles ImagePromptStyleOnImageType[]
+  createdAt      DateTime                          @default(now())
+  updatedAt      DateTime                          @updatedAt
 }
 
 model ImagePromptStyleOnImageType {
-  style       ImagePromptStyle @relation(fields: [styleId], references: [id])
-  styleId     Int
-  imageType   ImageType        @relation(fields: [imageTypeId], references: [id])
-  imageTypeId Int
-  assignedAt  DateTime         @default(now())
-  assignedBy  String?
+  imageType        ImageType        @relation(fields: [imageTypeId], references: [id])
+  imageTypeId      Int
+  imagePromptStyle ImagePromptStyle @relation(fields: [imagePromptStyleId], references: [id])
+  imagePromptStyleId Int
 
-  @@id([styleId, imageTypeId])
+  @@id([imageTypeId, imagePromptStyleId])
+}
+
+
+model GeneratedPrompt {
+  id               Int                @id @default(autoincrement())
+  name             String             @unique
+  imageType        ImageType          @relation(fields: [imageTypeId], references: [id])
+  imageTypeId      Int
+  style            ImagePromptStyle   @relation(fields: [styleId], references: [id])
+  styleId          Int
+  userDescription  String             @db.Text
+  geminiPrompt     String             @db.Text
+  whiskPrompt      String             @db.Text
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  @@index([imageTypeId])
+  @@index([styleId])
 }

@@ -1,3 +1,20 @@
 {
-  "imagetypes": []
+  "imagetypes": [
+    {
+      "id": 1,
+      "name": "Producto fondo"
+    },
+    {
+      "id": 2,
+      "name": "Banner"
+    },
+    {
+      "id": 3,
+      "name": "Banner de Ofertas"
+    },
+    {
+      "id": 4,
+      "name": "Hero Banner de Inicio"
+    }
+  ]
 }
