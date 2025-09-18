@@ -1,23 +1,179 @@
-
-[
+{
+  "imagepromptstyles": [
     {
-        "name": "Fotografía Cinematográfica Cálida",
-        "styleJson": {
-            "style": "Fotografía de producto cinematográfica",
-            "composition": "Primer plano con fondo desenfocado (bokeh)",
-            "lighting": "Luz dorada del atardecer, suave y cálida",
-            "mood": "Cálido, acogedor y hogareño",
-            "extras": "Uso de texturas naturales como madera y lino"
-        }
+      "id": 2,
+      "createdAt": "2025-09-18T08:13:22.280Z",
+      "updatedAt": "2025-09-18T08:13:22.280Z",
+      "name": "Hero con logo",
+      "styleJson": "{\r\n  \"style\": \"Minimalista y moderno con elementos de fotografía de producto\",\r\n  \"composition\": \"Disposición horizontal de objetos en la parte inferior de la imagen con mucho espacio negativo en la parte superior, equilibrada con el logotipo y elementos gráficos sutiles. La composición es limpia y centrada para los elementos clave.\",\r\n  \"lighting\": \"Iluminación de estudio clara y direccional que crea sombras nítidas y definidas de los objetos y un patrón de sombra de ventana en la pared de fondo, simulando luz natural indirecta.\",\r\n  \"mood\": \"Fresco, tranquilo y ordenado, con un toque contemporáneo y profesional.\",\r\n  \"extras\": \"Predominio de una paleta de colores fríos (tonos de azul, blanco, verde suave y gris), uso de texturas suaves (tela, planta) junto con superficies lisas. Elementos gráficos sutiles como hexágonos y líneas añaden un toque digital moderno.\"\r\n}"
     },
     {
-        "name": "Estilo Minimalista y Limpio",
-        "styleJson": {
-            "style": "Minimalista y limpio",
-            "composition": "Composición simétrica centrada con mucho espacio negativo",
-            "lighting": "Luz natural suave y difusa desde una ventana lateral",
-            "mood": "Elegante, moderno y sofisticado",
-            "extras": "Paleta de colores neutros con enfoque en el producto"
-        }
+      "id": 3,
+      "createdAt": "2025-09-18T08:28:47.296Z",
+      "updatedAt": "2025-09-18T08:28:47.296Z",
+      "name": "Fondo",
+      "styleJson": "{\r\n  \"style\": \"Minimalista y abstracto, arte digital\",\r\n  \"composition\": \"Gradiente diagonal que llena el encuadre, sin elementos definidos\",\r\n  \"lighting\": \"Luz gradualmente transicional e infusa, sin fuentes de luz externas discernibles\",\r\n  \"mood\": \"Vibrante, moderno y sereno, con una sensación de calidez y frescura\",\r\n  \"extras\": \"Paleta de colores complementarios (naranja y azul) con una textura sutil de grano digital\"\r\n}"
+    },
+    {
+      "id": 4,
+      "createdAt": "2025-09-18T08:29:28.315Z",
+      "updatedAt": "2025-09-18T08:29:28.315Z",
+      "name": "Default",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto profesional para e-commerce\",\r\n  \"composition\": \"Composición limpia y centrada, con espacio negativo\",\r\n  \"lighting\": \"Iluminación de estudio brillante y uniforme, sin sombras duras\",\r\n  \"mood\": \"Moderno, limpio y aspiracional\",\r\n  \"extras\": \"Fondos de colores sólidos o degradados sutiles que complementen el producto\"\r\n}"
+    },
+    {
+      "id": 5,
+      "createdAt": "2025-09-18T08:30:41.825Z",
+      "updatedAt": "2025-09-18T08:30:41.825Z",
+      "name": "Hero Section",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de estilo de vida cinematográfica y de alta calidad\",\r\n  \"composition\": \"Regla de los tercios, con el producto como punto focal pero en un contexto de uso\",\r\n  \"lighting\": \"Luz natural suave y difusa (ej. luz de ventana) o luz dorada del atardecer\",\r\n  \"mood\": \"Inspirador, cálido y acogedor\",\r\n  \"extras\": \"Lente de enfoque suave (bokeh) para desenfocar el fondo y resaltar el producto\"\r\n}"
+    },
+    {
+      "id": 6,
+      "createdAt": "2025-09-18T08:31:54.822Z",
+      "updatedAt": "2025-09-18T08:31:54.822Z",
+      "name": "Product Card",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto profesional sobre fondo neutro\",\r\n  \"composition\": \"Producto centrado, ocupando aproximadamente el 70-80% del encuadre\",\r\n  \"lighting\": \"Iluminación de estudio brillante y uniforme para mostrar detalles\",\r\n  \"mood\": \"Limpio, claro y directo\",\r\n  \"extras\": \"Sombra proyectada suave para dar profundidad\"\r\n}"
+    },
+    {
+      "id": 7,
+      "createdAt": "2025-09-18T08:33:13.838Z",
+      "updatedAt": "2025-09-18T08:33:13.838Z",
+      "name": "Category Banner",
+      "styleJson": "{\r\n  \"style\": \"Composición de productos estilo 'flat lay' o bodegón moderno\",\r\n  \"composition\": \"Vista cenital (desde arriba) o en perspectiva isométrica\",\r\n  \"lighting\": \"Iluminación brillante y uniforme\",\r\n  \"mood\": \"Organizado, vibrante y atractivo\",\r\n  \"extras\": \"Los productos deben estar dispuestos de forma artística, se pueden incluir elementos decorativos que refuercen la categoría\"\r\n}"
+    },
+    {
+      "id": 8,
+      "createdAt": "2025-09-18T08:34:02.427Z",
+      "updatedAt": "2025-09-18T08:34:02.427Z",
+      "name": "Hero sin logo",
+      "styleJson": "{\r\n  \"style\": \"Digital y tecnológico, abstracto y moderno\",\r\n  \"composition\": \"Fondo degradado horizontal con elementos geométricos (hexágonos y líneas) distribuidos sutilmente en las esquinas, creando un equilibrio visual asimétrico.\",\r\n  \"lighting\": \"Luz digital uniforme con un degradado de color suave que transiciona de tonos cálidos a fríos.\",\r\n  \"mood\": \"Profesional, sereno y futurista, con un toque de innovación y calma.\",\r\n  \"extras\": \"Paleta de colores que transiciona del naranja/marrón al azul/turquesa, y patrones de hexágonos interconectados que sugieren redes o estructuras moleculares.\"\r\n}"
+    },
+    {
+      "id": 9,
+      "createdAt": "2025-09-18T08:58:08.865Z",
+      "updatedAt": "2025-09-18T08:58:08.865Z",
+      "name": "Otros",
+      "styleJson": "{\r\n  \"style\": \"Diseño gráfico abstracto con fotografía de producto\",\r\n  \"composition\": \"Un producto intrigante emergiendo de una caja de regalo abierta, rodeado de formas geométricas y cintas de colores vibrantes\",\r\n  \"lighting\": \"Luz misteriosa y enfocada que sale del interior de la caja, iluminando el producto\",\r\n  \"mood\": \"Curioso, sorprendente y variado\",\r\n  \"extras\": \"Signos de interrogación sutiles o un patrón de mosaico en el fondo para representar la diversidad de productos.\"\r\n}"
+    },
+    {
+      "id": 10,
+      "createdAt": "2025-09-18T08:58:44.919Z",
+      "updatedAt": "2025-09-18T08:58:44.919Z",
+      "name": "Tecnologia",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto tecnológica, con estética sleek y minimalista\",\r\n  \"composition\": \"Varios gadgets (auriculares, smartwatch, altavoz inteligente) dispuestos en un patrón geométrico sobre una superficie oscura y mate\",\r\n  \"lighting\": \"Iluminación de contorno (rim light) con un toque de color neón o azul (#2563eb) para resaltar las siluetas de los productos\",\r\n  \"mood\": \"Innovador, sofisticado y futurista\",\r\n  \"extras\": \"Líneas de luz sutiles o un reflejo en la superficie para añadir un toque dinámico y de alta tecnología.\"\r\n}"
+    },
+    {
+      "id": 11,
+      "createdAt": "2025-09-18T08:59:12.405Z",
+      "updatedAt": "2025-09-18T08:59:12.405Z",
+      "name": "Cocina",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto en ambiente, cocina moderna y funcional\",\r\n  \"composition\": \"Un electrodoméstico moderno (licuadora, cafetera) en una encimera de granito limpia, rodeado de ingredientes frescos como frutas o granos de café\",\r\n  \"lighting\": \"Iluminación brillante y limpia, combinando luz de ambiente con luces bajo los gabinetes para eliminar sombras\",\r\n  \"mood\": \"Moderno, eficiente y apetitoso\",\r\n  \"extras\": \"Salpicaduras de agua o una ligera nube de harina para dar una sensación de acción y uso real.\"\r\n}"
+    },
+    {
+      "id": 12,
+      "createdAt": "2025-09-18T08:59:32.994Z",
+      "updatedAt": "2025-09-18T08:59:32.994Z",
+      "name": "Hogar",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de estilo de vida, cálida y hogareña\",\r\n  \"composition\": \"Plano detalle de un rincón del salón con varios productos: una manta suave sobre un sillón, un cojín decorativo y una pequeña lámpara de mesa encendida\",\r\n  \"lighting\": \"Iluminación ambiental cálida y acogedora, como la de un interior por la tarde\",\r\n  \"mood\": \"Confortable, acogedor y versátil\",\r\n  \"extras\": \"El vapor subiendo de una taza en segundo plano para añadir una sensación de calidez y vida.\"\r\n}"
+    },
+    {
+      "id": 13,
+      "createdAt": "2025-09-18T08:59:52.131Z",
+      "updatedAt": "2025-09-18T08:59:52.131Z",
+      "name": "Cuidado Personal",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto limpia y elegante, con elementos naturales\",\r\n  \"composition\": \"Grupo de productos de cuidado personal (botes, cremas) con texturas visibles, junto a sus ingredientes clave como una hoja de aloe vera o flores de lavanda\",\r\n  \"lighting\": \"Luz suave y difusa que crea un brillo delicado en los productos\",\r\n  \"mood\": \"Gentil, saludable y refrescante\",\r\n  \"extras\": \"Gotas de agua sobre la superficie para sugerir frescura e hidratación. Fondo de color pastel neutro.\"\r\n}"
+    },
+    {
+      "id": 14,
+      "createdAt": "2025-09-18T09:00:16.831Z",
+      "updatedAt": "2025-09-18T09:00:16.831Z",
+      "name": "Herramientas",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto de alto detalle, estilo bodegón moderno\",\r\n  \"composition\": \"Composición ordenada de herramientas clave (taladro, martillo, llaves) dispuestas sobre una superficie de trabajo de madera o metal rústico\",\r\n  \"lighting\": \"Iluminación directa y nítida que resalta las texturas metálicas y los detalles de las herramientas, creando sombras definidas\",\r\n  \"mood\": \"Robusto, profesional y funcional\",\r\n  \"extras\": \"Virutas de madera o un plano de proyecto desenfocado en el fondo para dar contexto de 'manos a la obra'.\"\r\n}"
+    },
+    {
+      "id": 15,
+      "createdAt": "2025-09-18T09:00:32.409Z",
+      "updatedAt": "2025-09-18T09:00:32.409Z",
+      "name": "Dormitorio",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de interiorismo, acogedora y confortable\",\r\n  \"composition\": \"Esquina de una cama perfectamente tendida con varias capas de ropa de cama (sábanas, edredón, manta texturizada) y almohadas mullidas\",\r\n  \"lighting\": \"Iluminación cálida y tenue, como la de una lámpara de noche al atardecer\",\r\n  \"mood\": \"Sereno, confortable e íntimo\",\r\n  \"extras\": \"Una taza de té humeante y un libro abierto sobre la mesita de noche para evocar descanso.\"\r\n}"
+    },
+    {
+      "id": 16,
+      "createdAt": "2025-09-18T09:00:56.800Z",
+      "updatedAt": "2025-09-18T09:00:56.800Z",
+      "name": "Bano",
+      "styleJson": "{\r\n  \"style\": \"Fotografía de producto en ambiente, estilo spa minimalista\",\r\n  \"composition\": \"Primer plano de accesorios de baño organizados (dispensador de jabón, toallas apiladas) sobre una superficie de mármol o madera clara\",\r\n  \"lighting\": \"Luz natural suave y brillante, como la que entra por una ventana con cristal esmerilado\",\r\n  \"mood\": \"Limpio, relajante y ordenado\",\r\n  \"extras\": \"Una pequeña planta suculenta o una vela para añadir un toque orgánico y de tranquilidad. Fondo desenfocado de azulejos blancos.\"\r\n}"
+    },
+    {
+      "id": 26,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Flat Design Vibrante",
+      "styleJson": "{\r\n  \"style\": \"Diseño plano 2D (Flat Design), arte digital limpio\",\r\n  \"composition\": \"Composición simétrica y ordenada de objetos con siluetas simplificadas. Uso de capas para crear profundidad sin perspectiva realista.\",\r\n  \"lighting\": \"Iluminación inexistente, se basa en el uso de colores sólidos y contrastantes. Sombras largas y planas en un ángulo de 45 grados para un efecto 'long shadow'.\",\r\n  \"mood\": \"Moderno, limpio, optimista y directo\",\r\n  \"extras\": \"Paleta de colores brillantes y saturados. Sin texturas ni degradados. Iconografía clara y universal. Ideal para infografías o banners de tecnología.\"\r\n}"
+    },
+    {
+      "id": 17,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Vectorial Profesional",
+      "styleJson": "{\r\n  \"style\": \"Ilustración vectorial nítida y escalable\",\r\n  \"composition\": \"Escena isométrica que muestra una sección de una habitación u oficina. Los objetos están alineados a una rejilla invisible, creando una vista en perspectiva sin puntos de fuga.\",\r\n  \"lighting\": \"Luz gradiente sutil aplicada a las formas para simular volumen, manteniendo la apariencia limpia del vector.\",\r\n  \"mood\": \"Organizado, técnico y corporativo\",\r\n  \"extras\": \"Líneas de contorno definidas y limpias. Paleta de colores limitada, a menudo alineada a una identidad de marca. Perfecto para explicar procesos o para la categoría Herramientas.\"\r\n}"
+    },
+    {
+      "id": 18,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Glassmorphism Tech",
+      "styleJson": "{\r\n  \"style\": \"Glassmorphism, interfaz de usuario digital, render 3D\",\r\n  \"composition\": \"Objetos y paneles que parecen de vidrio esmerilado flotando sobre un fondo vibrante y desenfocado. Composición en capas con mucha profundidad.\",\r\n  \"lighting\": \"Luz suave que se difumina a través de los paneles translúcidos, creando reflejos sutiles en los bordes para definir las formas.\",\r\n  \"mood\": \"Futurista, etéreo y sofisticado\",\r\n  \"extras\": \"Fondo con degradado de colores vivos. Bordes de 1px de color blanco en los paneles de 'vidrio' para mejorar la visibilidad. Efecto de desenfoque de fondo (background blur).\"\r\n}"
+    },
+    {
+      "id": 19,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Low Poly Abstracto",
+      "styleJson": "{\r\n  \"style\": \"Paisaje de bajo poligonaje (Low Poly), render 3D estilizado\",\r\n  \"composition\": \"Paisaje montañoso o marino abstracto donde todas las superficies están compuestas por una malla de triángulos y polígonos visibles.\",\r\n  \"lighting\": \"Iluminación facetada, donde cada polígono tiene un color sólido o un gradiente simple, creando un fuerte contraste entre las caras.\",\r\n  \"mood\": \"Digital, tranquilo y onírico\",\r\n  \"extras\": \"Paleta de colores análogos (ej. diferentes tonos de azul y morado). Ausencia de texturas. Puede incluir objetos simples como barcos o árboles con el mismo estilo poligonal.\"\r\n}"
+    },
+    {
+      "id": 20,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Cyberpunk Neón",
+      "styleJson": "{\r\n  \"style\": \"Cyberpunk, fotorrealista, arte digital oscuro\",\r\n  \"composition\": \"Callejón estrecho y lluvioso en una megaciudad futurista. El punto de fuga central atrae la vista hacia el fondo. Cables y tuberías recubren las paredes.\",\r\n  \"lighting\": \"Iluminación de neón de alto contraste proveniente de letreros y hologramas. La luz se refleja en los charcos del suelo mojado.\",\r\n  \"mood\": \"Distópico, enérgico y melancólico\",\r\n  \"extras\": \"Paleta de colores dominada por azules oscuros, morados y negros, con acentos vibrantes de rosa, cian y amarillo neón. Personajes con mejoras cibernéticas.\"\r\n}"
+    },
+    {
+      "id": 21,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Steampunk Inventor",
+      "styleJson": "{\r\n  \"style\": \"Steampunk, render 3D detallado con texturas realistas\",\r\n  \"composition\": \"Bodegón sobre el escritorio de un inventor. Un objeto central (un reloj, unas gafas) rodeado de engranajes, mapas antiguos, y herramientas de latón.\",\r\n  \"lighting\": \"Luz cálida y dramática, como la de una lámpara de gas o una bombilla Edison, que crea largas sombras y resalta los brillos del metal.\",\r\n  \"mood\": \"Intrincado, intelectual y anacrónico\",\r\n  \"extras\": \"Materiales predominantes: cobre, latón, madera oscura y cuero. Detalles de medidores de presión, tubos de vacío y remaches visibles.\"\r\n}"
+    },
+    {
+      "id": 22,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Escandinavo Hogareño",
+      "styleJson": "{\r\n  \"style\": \"Diseño de interiores escandinavo (Hygge), fotografía de estilo de vida\",\r\n  \"composition\": \"Interior de una sala de estar con un sofá de tela clara, una manta de lana gruesa y muebles de madera de abedul o roble pálido. Composición equilibrada y despejada.\",\r\n  \"lighting\": \"Luz natural brillante y difusa que inunda la habitación desde una ventana grande sin cortinas pesadas.\",\r\n  \"mood\": \"Minimalista, acogedor y funcional\",\r\n  \"extras\": \"Paleta de colores neutros (blanco, gris, beige) con acentos de colores pastel o plantas de interior verdes. Énfasis en las texturas naturales.\"\r\n}"
+    },
+    {
+      "id": 23,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Bohemio Chic (Boho)",
+      "styleJson": "{\r\n  \"style\": \"Diseño de interiores bohemio, fotografía de estilo de vida cálida\",\r\n  \"composition\": \"Composición relajada y en capas. Un sillón de ratán con cojines de macramé, alfombras superpuestas y una abundancia de plantas colgantes y de suelo.\",\r\n  \"lighting\": \"Luz dorada del atardecer que entra por la ventana, creando un ambiente cálido y soñador. Se pueden incluir luces de guirnaldas.\",\r\n  \"mood\": \"Relajado, ecléctico y espiritual\",\r\n  \"extras\": \"Mezcla de patrones y texturas (mimbre, yute, lino, cerámica). Paleta de colores terrosos: terracota, mostaza, verde oliva y tonos crema.\"\r\n}"
+    },
+    {
+      "id": 24,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Gótico Moderno",
+      "styleJson": "{\r\n  \"style\": \"Diseño de interiores gótico-moderno, fotografía dramática\",\r\n  \"composition\": \"Una pared de acento de color negro mate o azul marino profundo. Un sofá de terciopelo de un color joya (esmeralda, zafiro) es el punto focal. Elementos simétricos como dos lámparas de pie flanqueando el sofá.\",\r\n  \"lighting\": \"Iluminación de bajo perfil (mood lighting), dramática y enfocada, que crea charcos de luz y deja grandes áreas en sombra.\",\r\n  \"mood\": \"Lujoso, misterioso y sofisticado\",\r\n  \"extras\": \"Acentos metálicos en oro o latón. Elementos arquitectónicos clásicos como molduras en las paredes, pero con mobiliario de líneas modernas. Un toque de decoración macabra pero elegante, como un cráneo decorativo.\"\r\n}"
+    },
+    {
+      "id": 25,
+      "createdAt": "2025-09-18T09:08:16.280Z",
+      "updatedAt": "2025-09-18T09:08:16.280Z",
+      "name": "Estilo Vaporwave Nostálgico",
+      "styleJson": "{\r\n  \"style\": \"Vaporwave, arte digital retro-futurista\",\r\n  \"composition\": \"Paisaje digital con una rejilla de perspectiva que se extiende hacia un sol poniente estilizado. Estatuas romanas, delfines y palmeras adornan la escena de forma surrealista.\",\r\n  \"lighting\": \"Luz de neón brillante y difusa, con un resplandor general en tonos de rosa, cian y magenta.\",\r\n  \"mood\": \"Nostálgico, onírico y melancólico\",\r\n  \"extras\": \"Elementos de interfaces de usuario de los 90, como ventanas de error o texto en fuentes pixeladas. Efecto de 'glitch' o de escaneo de pantalla de TV antigua (scanlines).\"\r\n}"
     }
-]
+  ]
+}
