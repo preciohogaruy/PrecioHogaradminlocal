@@ -85,7 +85,7 @@ async function main() {
 
   // 5. Cargar Categorías
   console.log('Seeding categories...');
-  for (const category of categoriesData.categorys) {
+  for (const category of categoriesData.categories) {
     await prisma.category.upsert({
       where: { name: category.name },
       update: {

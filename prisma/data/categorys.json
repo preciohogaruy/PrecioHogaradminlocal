@@ -1,0 +1,44 @@
+{
+  "categories": [
+    {
+      "name": "Baño",
+      "description": "Accesorios, organización y productos.",
+      "tag": "BAN"
+    },
+    {
+      "name": "Dormitorio",
+      "description": "Ropa de cama, almohadas y decoración.",
+      "tag": "DOR"
+    },
+    {
+      "name": "Herramientas",
+      "description": "Las mejores herramientas para tus proyectos.",
+      "tag": "HER"
+    },
+    {
+      "name": "Otros",
+      "description": "Descubre una variedad de productos.",
+      "tag": "OTR"
+    },
+    {
+      "name": "Cuidado Personal",
+      "description": "Productos para tu bienestar y belleza.",
+      "tag": "CPE"
+    },
+    {
+      "name": "Tecnologia",
+      "description": "Lo último en tecnología y gadgets.",
+      "tag": "TEC"
+    },
+    {
+      "name": "Cocina",
+      "description": "Electrodomésticos, utensilios y accesorios.",
+      "tag": "COC"
+    },
+    {
+      "name": "Hogar",
+      "description": "Todo lo que necesitas para tu casa.",
+      "tag": "HOG"
+    }
+  ]
+}
