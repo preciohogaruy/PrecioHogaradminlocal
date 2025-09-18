@@ -5,10 +5,8 @@ import { FeaturesSection } from "@/components/inicio/FeaturesSection"
 import { CtaSection } from "@/components/inicio/CtaSection"
 import { ProductShowcaseSection } from "@/components/inicio/ProductShowcaseSection"
 import { CategoriesSection } from "@/components/inicio/CategoriesSection"
-// import { FinalCtaSection } from "@/components/inicio/FinalCtaSection"
 import { NewsletterSection } from "@/components/inicio/NewsletterSection"
 import { Footer } from "@/components/layout/Footer"
-import { DynamicMapLoader } from "@/components/DynamicMapLoader"
 
 export default function HomePage() {
   return (
@@ -20,9 +18,7 @@ export default function HomePage() {
         <CtaSection />
         <ProductShowcaseSection />
         <CategoriesSection />
-        {/* <FinalCtaSection /> */}
         <NewsletterSection />
-        <DynamicMapLoader />
       </main>
       <Footer />
     </div>
