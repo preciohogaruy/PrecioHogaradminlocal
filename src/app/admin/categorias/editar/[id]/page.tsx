@@ -16,8 +16,8 @@ async function getCategoryById(id: number): Promise<Category | null> {
   }
 }
 
-export default async function EditCategoryPage(props: { params: { id: string } }) {
-  const categoryId = Number(props.params.id);
+export default async function EditCategoryPage({ params }: { params: { id: string } }) {
+  const categoryId = Number(params.id);
   if (isNaN(categoryId)) {
     notFound();
   }
