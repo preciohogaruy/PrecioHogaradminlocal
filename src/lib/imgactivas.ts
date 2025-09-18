@@ -4,7 +4,7 @@ export const activeImages = [
     "/logotienda_blanco.svg",
     "/placeholder.svg",
     "/assets/muebles.png",
-    "/banners/banner_1.jpg",
+    "/banners/banner_1.png",
     "/banners/banner_2.png",
     "/banners/banner_3.jpg",
     "/banners/banner_4.jpg",
