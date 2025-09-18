@@ -8,16 +8,31 @@ import { revalidatePath } from 'next/cache';
 export async function createStyle(formData: FormData) {
     const name = formData.get('name') as string;
     const styleJson = formData.get('styleJson') as string;
+    const imageTypeIdsRaw = formData.get('imageTypeIds') as string | null;
+    const imageTypeIds: number[] = imageTypeIdsRaw ? JSON.parse(imageTypeIdsRaw) : [];
 
     if (!name || !styleJson) {
         return { success: false, error: 'El nombre y el contenido JSON son requeridos.' };
     }
 
+    if (!imageTypeIds || imageTypeIds.length === 0) {
+        return { success: false, error: 'Debe seleccionar al menos un tipo de imagen.' };
+    }
+    
     try {
         await prisma.imagePromptStyle.create({
             data: {
                 name,
                 styleJson,
+                imageTypes: {
+                    create: imageTypeIds.map(typeId => ({
+                        imageType: {
+                            connect: {
+                                id: typeId,
+                            },
+                        },
+                    })),
+                },
             },
         });
         

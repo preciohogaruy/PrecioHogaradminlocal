@@ -6,28 +6,36 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import type { AnalyzeImageStyleOutput } from '@/ai/flows/analyze-image-style-flow';
+import type { ImageType } from '@prisma/client';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Checkbox } from '@/components/ui/checkbox';
 import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Save, Loader2, AlertCircle } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { createStyle } from '@/app/actions/styles';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const saveStyleFormSchema = z.object({
   name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
+  imageTypeIds: z.array(z.number()).refine((value) => value.some((item) => item), {
+    message: 'Debes seleccionar al menos un tipo de imagen.',
+  }),
 });
 
 type SaveStyleFormValues = z.infer<typeof saveStyleFormSchema>;
 
 interface SaveStyleFormProps {
   styleProfile: AnalyzeImageStyleOutput;
+  imageTypes: ImageType[];
+  isLoadingTypes: boolean;
   onStyleSaved: () => void;
 }
 
-export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps) {
+export function SaveStyleForm({ styleProfile, imageTypes, isLoadingTypes, onStyleSaved }: SaveStyleFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -35,6 +43,7 @@ export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps
     resolver: zodResolver(saveStyleFormSchema),
     defaultValues: {
       name: '',
+      imageTypeIds: [],
     },
   });
 
@@ -45,6 +54,7 @@ export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps
     const formData = new FormData();
     formData.append('name', values.name);
     formData.append('styleJson', JSON.stringify(styleProfile, null, 2));
+    formData.append('imageTypeIds', JSON.stringify(values.imageTypeIds));
 
     const result = await createStyle(formData);
 
@@ -66,12 +76,12 @@ export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps
       <CardHeader>
         <CardTitle>3. Guardar Perfil de Estilo</CardTitle>
         <CardDescription>
-          Dale un nombre a este perfil de estilo para poder reutilizarlo fácilmente en el Generador de Prompts.
+          Dale un nombre a este perfil de estilo y asócialo a uno o más tipos de imagen para poder reutilizarlo.
         </CardDescription>
       </CardHeader>
       <CardContent>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             {serverError && (
                 <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
@@ -94,10 +104,64 @@ export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps
               )}
             />
 
-            <div className="flex justify-end">
+            <FormField
+              control={form.control}
+              name="imageTypeIds"
+              render={() => (
+                <FormItem>
+                    <div className="mb-4">
+                        <FormLabel className="text-base">Asociar a Tipos de Imagen *</FormLabel>
+                    </div>
+                     {isLoadingTypes ? (
+                        <div className="space-y-2">
+                           {[...Array(3)].map((_, i) => <Skeleton key={i} className="h-5 w-1/2" />)}
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            {imageTypes.map((item) => (
+                            <FormField
+                                key={item.id}
+                                control={form.control}
+                                name="imageTypeIds"
+                                render={({ field }) => {
+                                return (
+                                    <FormItem
+                                    key={item.id}
+                                    className="flex flex-row items-center space-x-3 space-y-0"
+                                    >
+                                    <FormControl>
+                                        <Checkbox
+                                        checked={field.value?.includes(item.id)}
+                                        onCheckedChange={(checked) => {
+                                            return checked
+                                            ? field.onChange([...field.value, item.id])
+                                            : field.onChange(
+                                                field.value?.filter(
+                                                (value) => value !== item.id
+                                                )
+                                            );
+                                        }}
+                                        />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">
+                                        {item.name}
+                                    </FormLabel>
+                                    </FormItem>
+                                );
+                                }}
+                            />
+                            ))}
+                        </div>
+                    )}
+                    <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="flex justify-end pt-4 border-t">
               <Button
                 type="submit"
-                disabled={isSubmitting}
+                disabled={isSubmitting || isLoadingTypes}
               >
                 {isSubmitting ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -113,4 +177,3 @@ export function SaveStyleForm({ styleProfile, onStyleSaved }: SaveStyleFormProps
     </Card>
   );
 }
-
