@@ -13,8 +13,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Save, Loader2, AlertCircle } from 'lucide-react';
+import { Save, Loader2, AlertCircle, Sparkles } from 'lucide-react';
 import { createCategory, updateCategory } from '@/app/actions/categories';
+import { improveCategoryDescription } from '@/ai/flows/improve-category-description-flow';
 
 const categoryFormSchema = z.object({
   name: z.string().min(3, 'El nombre debe tener al menos 3 caracteres.'),
@@ -31,6 +32,7 @@ interface CategoryFormProps {
 export function CategoryForm({ category }: CategoryFormProps) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isImproving, setIsImproving] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const isEditMode = !!category;
@@ -43,6 +45,33 @@ export function CategoryForm({ category }: CategoryFormProps) {
       tag: category?.tag || '',
     },
   });
+
+  const handleImproveDescription = async () => {
+    const currentName = form.getValues('name');
+    const currentDescription = form.getValues('description');
+
+    if (!currentName || !currentDescription) {
+        toast.warning('Completa el nombre y la descripción antes de mejorarla.');
+        return;
+    }
+
+    setIsImproving(true);
+    try {
+        const result = await improveCategoryDescription({
+            categoryName: currentName,
+            currentDescription: currentDescription,
+        });
+        form.setValue('description', result.improvedDescription, { shouldValidate: true });
+        toast.success('Descripción mejorada con IA.');
+    } catch (error) {
+        console.error('Error improving description:', error);
+        toast.error('Error de IA', {
+            description: 'No se pudo mejorar la descripción. Inténtalo de nuevo.'
+        });
+    } finally {
+        setIsImproving(false);
+    }
+  }
 
   const onSubmit = async (values: CategoryFormValues) => {
     setIsSubmitting(true);
@@ -102,7 +131,20 @@ export function CategoryForm({ category }: CategoryFormProps) {
             name="description"
             render={({ field }) => (
             <FormItem>
-                <FormLabel>Descripción *</FormLabel>
+                <div className="flex justify-between items-center">
+                    <FormLabel>Descripción *</FormLabel>
+                    <Button 
+                        type="button" 
+                        variant="ghost" 
+                        size="sm"
+                        onClick={handleImproveDescription}
+                        disabled={isImproving || !form.watch('name') || !form.watch('description')}
+                        className="text-primary hover:text-primary"
+                    >
+                        {isImproving ? <Loader2 className="w-4 h-4 animate-spin"/> : <Sparkles className="w-4 h-4" />}
+                        <span className="ml-2">Mejorar con IA</span>
+                    </Button>
+                </div>
                 <FormControl>
                 <Textarea placeholder="Descripción de la categoría..." rows={4} {...field} />
                 </FormControl>
@@ -134,7 +176,7 @@ export function CategoryForm({ category }: CategoryFormProps) {
           <Button
             type="submit"
             className="bg-primary text-primary-foreground"
-            disabled={isSubmitting}
+            disabled={isSubmitting || isImproving}
           >
             {isSubmitting ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
