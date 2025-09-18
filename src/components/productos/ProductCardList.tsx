@@ -33,7 +33,7 @@ const getBadgeClass = (badge: string) => {
 
 export function ProductCardList({ product }: ProductCardListProps) {
     const slug = product.title.toLowerCase().replace(/ /g, "-").replace(/[^\w-]+/g, "");
-    const reviews = product.reviews || Math.floor(Math.random() * 200);
+    const reviews = product.reviews || Math.floor(product.rating * 42) + (product.id % 50);
     const isInStock = product.quantity > 0;
     const { addItem } = useCart()
 
