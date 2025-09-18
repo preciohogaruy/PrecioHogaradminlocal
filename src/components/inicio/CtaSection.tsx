@@ -11,7 +11,7 @@ export function CtaSection() {
                 <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-secondary to-blue-900/50 shadow-2xl">
                     <div className="absolute inset-0 opacity-10">
                         <Image 
-                            src="/banners/banner_3.jpg"
+                            src="/banners/banner_2.png"
                             alt="Fondo abstracto"
                             fill
                             className="object-cover"

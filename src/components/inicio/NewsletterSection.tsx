@@ -9,7 +9,7 @@ export function NewsletterSection() {
         <div className="relative rounded-3xl overflow-hidden bg-secondary shadow-2xl p-12">
             <div className="absolute inset-0 opacity-10">
                 <Image 
-                    src="/banners/banner_4.jpg"
+                    src="/banners/banner_2.png"
                     alt="Fondo abstracto"
                     fill
                     className="object-cover"
