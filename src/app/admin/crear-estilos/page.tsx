@@ -30,6 +30,10 @@ export default function CreateStylePage() {
     fetchImageTypes();
   }, []);
 
+  const handleNewImageType = (newType: ImageType) => {
+    setImageTypes(prev => [...prev, newType].sort((a, b) => a.name.localeCompare(b.name)));
+  };
+
   return (
     <div className="max-w-4xl mx-auto space-y-8">
         <header className="mb-8 text-center">
@@ -58,6 +62,7 @@ export default function CreateStylePage() {
                         imageTypes={imageTypes}
                         isLoadingTypes={isLoadingTypes}
                         onStyleSaved={() => setAnalysisResult(null)}
+                        onNewImageType={handleNewImageType}
                     />
                 </motion.div>
             )}
