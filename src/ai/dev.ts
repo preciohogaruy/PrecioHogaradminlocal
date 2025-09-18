@@ -1,7 +1,7 @@
 import { config } from 'dotenv';
 config();
 
-import '@genkit-ai/dotprompt-dev';
+import '@genkit-ai/dotprompt/dev';
 import '@/ai/flows/product-recommendations.ts';
 import './flows/analyze-product-flow';
 import './flows/generate-image-prompt-flow';

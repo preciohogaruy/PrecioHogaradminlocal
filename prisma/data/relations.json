@@ -1,13 +1,3 @@
-
 {
-    "styleToImageType": [
-        {
-            "styleName": "Fotografía Cinematográfica Cálida",
-            "imageTypeNames": ["Hero Section", "Product Card"]
-        },
-        {
-            "styleName": "Estilo Minimalista y Limpio",
-            "imageTypeNames": ["Product Card", "Marketing Illustration"]
-        }
-    ]
+  "relations": []
 }

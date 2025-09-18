@@ -1,45 +1,85 @@
-import { Prisma, PrismaClient } from '@prisma/client';
+/**
+ * @fileOverview Script para descargar todos los datos de la base de datos Prisma
+ * y guardarlos en archivos JSON en la carpeta prisma/data.
+ */
+
+import { PrismaClient } from '@prisma/client';
 import fs from 'fs';
 import path from 'path';
 
 const prisma = new PrismaClient();
-const outputDir = path.join(__dirname, 'data');
+const dataDir = path.join(__dirname, 'data');
 
 async function main() {
-  console.log('Iniciando la descarga de datos desde la base de datos...');
+  console.log('Starting data download from the database...');
 
-  // Asegurarse de que el directorio de salida exista
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
+  // Asegurarse de que el directorio 'data' exista
+  if (!fs.existsSync(dataDir)) {
+    fs.mkdirSync(dataDir, { recursive: true });
+    console.log('Created directory: prisma/data');
   }
 
-  // Obtener todos los nombres de los modelos del esquema de Prisma
-  const modelNames = Prisma.dmmf.datamodel.models.map(model => model.name);
-
-  for (const modelName of modelNames) {
-    // Prisma Client usa nombres de modelo en minúscula (camelCase)
-    const prismaModelName = modelName.charAt(0).toLowerCase() + modelName.slice(1);
-    
-    // @ts-expect-error - Usamos un acceso dinámico al modelo que TypeScript no puede verificar estáticamente
-    const data = await prisma[prismaModelName].findMany();
-
-    const fileName = `${modelName.toLowerCase()}s.json`;
-    const filePath = path.join(outputDir, fileName);
-
-    // Formatear la salida para que coincida con la estructura de productos.json
-    const outputData = {
-        [modelName.toLowerCase() + 's']: data
-    }
-
-    fs.writeFileSync(filePath, JSON.stringify(outputData, null, 2));
-    console.log(`Datos del modelo "${modelName}" guardados en ${filePath}`);
+  // 1. Descargar Usuarios
+  try {
+    const users = await prisma.user.findMany();
+    // Excluimos la contraseña por seguridad al exportar
+    const safeUsers = users.map(({ password, ...user }) => user);
+    fs.writeFileSync(path.join(dataDir, 'users.json'), JSON.stringify({ users: safeUsers }, null, 2));
+    console.log(`Successfully downloaded ${safeUsers.length} users to users.json`);
+  } catch (error) {
+    console.error('Error downloading users:', error);
   }
 
-  console.log('¡Descarga de datos completada!');
+  // 2. Descargar Categorías
+  try {
+    const categories = await prisma.category.findMany();
+    fs.writeFileSync(path.join(dataDir, 'categories.json'), JSON.stringify({ categories }, null, 2));
+    console.log(`Successfully downloaded ${categories.length} categories to categories.json`);
+  } catch (error) {
+    console.error('Error downloading categories:', error);
+  }
+
+  // 3. Descargar Tipos de Imagen
+  try {
+    const imagetypes = await prisma.imageType.findMany();
+    fs.writeFileSync(path.join(dataDir, 'imagetypes.json'), JSON.stringify({ imagetypes }, null, 2));
+    console.log(`Successfully downloaded ${imagetypes.length} image types to imagetypes.json`);
+  } catch (error) {
+    console.error('Error downloading image types:', error);
+  }
+
+  // 4. Descargar Estilos de Prompt de Imagen
+  try {
+    const imagepromptstyles = await prisma.imagePromptStyle.findMany();
+    fs.writeFileSync(path.join(dataDir, 'imagepromptstyles.json'), JSON.stringify({ imagepromptstyles }, null, 2));
+    console.log(`Successfully downloaded ${imagepromptstyles.length} image prompt styles to imagepromptstyles.json`);
+  } catch (error) {
+    console.error('Error downloading image prompt styles:', error);
+  }
+
+  // 5. Descargar Productos
+  try {
+    const products = await prisma.product.findMany();
+    fs.writeFileSync(path.join(dataDir, 'products.json'), JSON.stringify({ products }, null, 2));
+    console.log(`Successfully downloaded ${products.length} products to products.json`);
+  } catch (error) {
+    console.error('Error downloading products:', error);
+  }
+
+  // 6. Descargar Relaciones (ImagePromptStyleOnImageType)
+  try {
+    const relations = await prisma.imagePromptStyleOnImageType.findMany();
+    fs.writeFileSync(path.join(dataDir, 'relations.json'), JSON.stringify({ relations }, null, 2));
+    console.log(`Successfully downloaded ${relations.length} style-to-type relations to relations.json`);
+  } catch (error) {
+    console.error('Error downloading relations:', error);
+  }
+
+  console.log('Data download finished!');
 }
 
 main()
-  .catch(e => {
+  .catch((e) => {
     console.error(e);
     process.exit(1);
   })

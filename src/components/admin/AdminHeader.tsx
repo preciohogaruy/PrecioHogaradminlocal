@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, LayoutDashboard, List, Shapes, Sparkles, Paintbrush, ImageIcon } from "lucide-react";
+import { ArrowLeft, LayoutDashboard, List, Shapes, Sparkles, Paintbrush, ImageIcon, Database } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/admin/crear-prompt", label: "Crear Prompt", icon: Sparkles },
   { href: "/admin/crear-estilos", label: "Crear Estilos", icon: Paintbrush },
   { href: "/imagen", label: "Mejorar Imagen", icon: ImageIcon },
+  { href: "/admin/importar-exportar", label: "Importar/Exportar", icon: Database },
 ];
 
 export function AdminHeader() {

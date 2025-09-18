@@ -1,11 +1,14 @@
-
-[
+{
+  "users": [
     {
-      "name": "Admin User",
+      "id": 1,
       "email": "admin@preciohogar.com",
-      "password": "password123",
+      "name": "Admin User",
       "phone": "099123456",
       "address": "Av. Principal 1234, Montevideo",
-      "deliveryNotes": "Entregar en portería de 9 a 18 hs."
+      "deliveryNotes": "Entregar en portería de 9 a 18 hs.",
+      "createdAt": "2025-09-18T09:25:17.748Z",
+      "updatedAt": "2025-09-18T09:25:17.748Z"
     }
-]
+  ]
+}
