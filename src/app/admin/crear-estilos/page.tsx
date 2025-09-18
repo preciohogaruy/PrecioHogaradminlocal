@@ -7,41 +7,21 @@ import { SaveStyleForm } from '@/components/admin/crear-estilos/SaveStyleForm';
 import type { AnalyzeImageStyleOutput } from '@/ai/flows/analyze-image-style-flow';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { ImageType } from '@prisma/client';
-
-// NOTE: This is a placeholder as we can't perform server-side data fetching directly
-// in this client component on initial load without a useEffect hook or a server component wrapper.
-// In a real scenario, this data would be fetched.
-const getImageTypes = async (): Promise<ImageType[]> => {
-    // This is a mock function. In a real app, you would fetch this from your DB.
-    // We can't use top-level await in this client component.
-    // The actual fetching logic will be inside useEffect.
-    return [];
-};
-
+import { getImageTypes } from '@/app/actions/image-types';
 
 export default function CreateStylePage() {
   const [analysisResult, setAnalysisResult] = useState<AnalyzeImageStyleOutput | null>(null);
   const [imageTypes, setImageTypes] = useState<ImageType[]>([]);
   const [isLoadingTypes, setIsLoadingTypes] = useState(true);
 
-  // We can't use server-side data fetching here, so we fetch on the client.
   useEffect(() => {
-    // This is a mock implementation. To make it real, you'd need an action or API route.
-    // Let's assume we have a server action `getImageTypesAction`.
     const fetchImageTypes = async () => {
         try {
-            // Mocking the response as we don't have a server action yet.
-            const types: ImageType[] = [
-                { id: 1, name: 'Hero Section' },
-                { id: 2, name: 'Product Card' },
-                { id: 3, name: 'Banner Promocional' },
-                { id: 4, name: 'Avatar' },
-                { id: 5, name: 'Ilustración' }
-            ];
-            // In a real app: const types = await getImageTypesAction();
+            const types = await getImageTypes();
             setImageTypes(types);
         } catch (error) {
             console.error("Failed to fetch image types", error);
+            // Optionally, show a toast or error message to the user
         } finally {
             setIsLoadingTypes(false);
         }
