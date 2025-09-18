@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { generateImagePrompt, type GenerateImagePromptOutput } from '@/ai/flows/generate-image-prompt-flow';
 import { generateImageDescription } from '@/ai/flows/generate-description-flow';
 import { Loader2, Sparkles, Copy, Check, Wand2, Image as ImageIcon, Milestone } from 'lucide-react';
@@ -37,7 +37,6 @@ const colorPalette = [
 ];
 
 export function PromptGeneratorForm() {
-  const { toast } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [generatedPrompts, setGeneratedPrompts] = useState<GenerateImagePromptOutput | null>(null);
@@ -65,15 +64,12 @@ export function PromptGeneratorForm() {
       const result = await generateImageDescription({ componentType, contextProfile });
       form.setValue('userDescription', result.description);
       form.clearErrors('userDescription');
-      toast({
-        title: 'Sugerencia Lista',
+      toast.success('Sugerencia Lista', {
         description: 'Se ha generado una descripción creativa para ti.',
       });
     } catch (error) {
       console.error('Error suggesting description:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error de IA',
+      toast.error('Error de IA', {
         description: 'No se pudo generar la sugerencia. Inténtalo de nuevo.',
       });
     } finally {
@@ -102,9 +98,7 @@ export function PromptGeneratorForm() {
       setGeneratedPrompts(result);
     } catch (error) {
       console.error('Error generating prompt:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error de IA',
+      toast.error('Error de IA', {
         description: 'No se pudo generar el prompt. Inténtalo de nuevo.',
       });
     } finally {
@@ -116,8 +110,7 @@ export function PromptGeneratorForm() {
     if (!text) return;
     navigator.clipboard.writeText(text);
     setCopiedStates(prev => ({ ...prev, [key]: true }));
-    toast({
-      title: 'Copiado',
+    toast.success('Copiado', {
       description: `El prompt de ${key} ha sido copiado.`,
     });
     setTimeout(() => setCopiedStates(prev => ({ ...prev, [key]: false })), 2500);

@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Save, Loader2, AlertCircle } from 'lucide-react';
 import { createCategory, updateCategory } from '@/app/actions/categories';
@@ -30,7 +30,6 @@ interface CategoryFormProps {
 
 export function CategoryForm({ category }: CategoryFormProps) {
   const router = useRouter();
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -62,17 +61,12 @@ export function CategoryForm({ category }: CategoryFormProps) {
 
     if (result?.error) {
         setServerError(result.error);
-        toast({
-            variant: 'destructive',
-            title: `Error al ${isEditMode ? 'actualizar' : 'crear'} la categoría`,
+        toast.error(`Error al ${isEditMode ? 'actualizar' : 'crear'} la categoría`, {
             description: result.error,
         });
         setIsSubmitting(false);
     } else {
-        toast({
-          title: 'Éxito',
-          description: `Categoría ${isEditMode ? 'actualizada' : 'creada'} correctamente.`,
-        });
+        toast.success(`Categoría ${isEditMode ? 'actualizada' : 'creada'} correctamente.`);
         router.push('/admin/categorias');
     }
   };

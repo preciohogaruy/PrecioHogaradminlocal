@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Switch } from '@/components/ui/switch';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Save, Loader2, Upload, AlertCircle, Sparkles } from 'lucide-react';
 import { generateNewProductId, createProduct, checkProductExistsByDescription } from '@/app/actions/products';
@@ -55,7 +55,6 @@ type ProductFormValues = z.infer<typeof productFormSchema>;
 
 export function NewProductForm() {
   const router = useRouter();
-  const { toast } = useToast();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -104,9 +103,7 @@ export function NewProductForm() {
 
   const handleImageAnalysis = async () => {
     if (!imageFile) {
-      toast({
-        variant: 'destructive',
-        title: 'Error',
+      toast.error('Error', {
         description: 'Por favor, carga una imagen primero.',
       });
       return;
@@ -133,16 +130,13 @@ export function NewProductForm() {
       form.setValue('rating', randomRating);
 
 
-      toast({
-        title: 'Análisis Completado',
+      toast.success('Análisis Completado', {
         description: 'Los campos han sido rellenados con la información de la IA.',
       });
 
     } catch (error) {
       console.error('Error analyzing image:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error de Análisis',
+      toast.error('Error de Análisis', {
         description: 'No se pudo analizar la imagen. Inténtalo de nuevo.',
       });
     } finally {
@@ -192,17 +186,12 @@ export function NewProductForm() {
     
     if (result?.error) {
         setServerError(result.error);
-        toast({
-            variant: 'destructive',
-            title: 'Error al crear el producto',
+        toast.error('Error al crear el producto', {
             description: result.error,
         });
         setIsSubmitting(false);
     } else {
-        toast({
-          title: 'Éxito',
-          description: 'Producto creado correctamente.',
-        });
+        toast.success('Producto creado correctamente.');
         if (previewUrl) {
             URL.revokeObjectURL(previewUrl);
         }

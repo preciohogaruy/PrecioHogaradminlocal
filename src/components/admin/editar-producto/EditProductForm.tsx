@@ -13,7 +13,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Save, Loader2, AlertCircle } from 'lucide-react';
 import { updateProduct } from '@/app/actions/products';
@@ -55,7 +55,6 @@ interface EditProductFormProps {
 
 export function EditProductForm({ product }: EditProductFormProps) {
   const router = useRouter();
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
@@ -87,17 +86,12 @@ export function EditProductForm({ product }: EditProductFormProps) {
 
     if (result?.error) {
         setServerError(result.error);
-        toast({
-            variant: 'destructive',
-            title: 'Error al actualizar el producto',
+        toast.error('Error al actualizar el producto', {
             description: result.error,
         });
         setIsSubmitting(false);
     } else {
-        toast({
-          title: 'Éxito',
-          description: 'Producto actualizado correctamente.',
-        });
+        toast.success('Producto actualizado correctamente.');
         router.push('/admin/producto');
     }
   };

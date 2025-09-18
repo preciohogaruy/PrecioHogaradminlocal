@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import { getProductRecommendations } from "@/ai/flows/product-recommendations";
 import { Loader2, Sparkles } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 
 type RecommendationModalProps = {
   productName: string;
@@ -16,7 +16,6 @@ export function RecommendationModal({ productName, children }: RecommendationMod
   const [open, setOpen] = useState(false);
   const [recommendations, setRecommendations] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const { toast } = useToast();
 
   const handleOpenChange = async (isOpen: boolean) => {
     setOpen(isOpen);
@@ -27,9 +26,7 @@ export function RecommendationModal({ productName, children }: RecommendationMod
         setRecommendations(result.recommendedProducts);
       } catch (e) {
         console.error(e);
-        toast({
-            variant: "destructive",
-            title: "Error de IA",
+        toast.error("Error de IA", {
             description: "No se pudieron obtener las recomendaciones. Inténtalo de nuevo más tarde."
         });
         setOpen(false); // Close modal on error

@@ -6,7 +6,7 @@ import {
   deleteProduct,
   toggleProductStatus,
 } from '@/app/actions/products';
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { ProductControls } from "@/components/admin/ProductControls";
 import { ProductTable } from "@/components/admin/ProductTable";
 import { useRouter } from "next/navigation";
@@ -35,7 +35,6 @@ export function ProductClient({ initialProducts }: ProductClientProps) {
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [showInactive, setShowInactive] = useState(false);
   const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
   const router = useRouter();
 
 
@@ -55,14 +54,6 @@ export function ProductClient({ initialProducts }: ProductClientProps) {
     }).format(price);
   };
 
-  const showToast = (type: 'success' | 'error', message: string) => {
-    toast({
-      variant: type === 'error' ? 'destructive' : 'default',
-      title: type === 'success' ? 'Éxito' : 'Error',
-      description: message,
-    });
-  };
-
   const openEditPage = (productId: number) => {
     router.push(`/admin/producto/editar/${productId}`);
   }
@@ -76,9 +67,9 @@ export function ProductClient({ initialProducts }: ProductClientProps) {
       const result = await toggleProductStatus(id, currentStatus);
       if (result?.error) {
         setProducts(previousProducts);
-        showToast('error', result.error);
+        toast.error(result.error);
       } else {
-        showToast('success', `Producto ${currentStatus ? 'desactivado' : 'activado'} exitosamente`);
+        toast.success(`Producto ${currentStatus ? 'desactivado' : 'activado'} exitosamente`);
       }
     });
   };
@@ -92,9 +83,9 @@ export function ProductClient({ initialProducts }: ProductClientProps) {
         const result = await deleteProduct(id);
         if (result?.error) {
           setProducts(previousProducts);
-          showToast('error', result.error);
+          toast.error(result.error);
         } else {
-          showToast('success', 'Producto eliminado exitosamente');
+          toast.success('Producto eliminado exitosamente');
         }
       });
     }

@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form } from '@/components/ui/form';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Loader2, AlertCircle, Sparkles, Upload, Image as ImageIcon, Copy, Check } from 'lucide-react';
 import { analyzeImageStyle, type AnalyzeImageStyleOutput } from '@/ai/flows/analyze-image-style-flow';
@@ -24,7 +24,6 @@ const styleFormSchema = z.object({
 type StyleFormValues = z.infer<typeof styleFormSchema>;
 
 export function StyleGeneratorForm() {
-  const { toast } = useToast();
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<AnalyzeImageStyleOutput | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -64,16 +63,13 @@ export function StyleGeneratorForm() {
       const imageDataUri = await fileToDataUri(values.image);
       const result = await analyzeImageStyle({ imageDataUri });
       setAnalysisResult(result);
-      toast({
-        title: 'Análisis Completado',
+      toast.success('Análisis Completado', {
         description: 'Se ha extraído el perfil de estilo de la imagen.',
       });
     } catch (error) {
       console.error('Error analyzing image:', error);
       setServerError('No se pudo analizar la imagen. Inténtalo de nuevo.');
-      toast({
-        variant: 'destructive',
-        title: 'Error de Análisis',
+      toast.error('Error de Análisis', {
         description: 'No se pudo analizar la imagen. Inténtalo de nuevo.',
       });
     } finally {
@@ -86,8 +82,7 @@ export function StyleGeneratorForm() {
     const jsonString = JSON.stringify(analysisResult, null, 2);
     navigator.clipboard.writeText(jsonString);
     setCopied(true);
-    toast({
-      title: 'Copiado',
+    toast.success('Copiado', {
       description: 'El perfil JSON ha sido copiado al portapapeles.',
     });
     setTimeout(() => setCopied(false), 2500);

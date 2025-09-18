@@ -4,7 +4,7 @@ import type { Category } from "@prisma/client";
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { CategoryTable } from "./CategoryTable";
@@ -17,16 +17,7 @@ interface CategoryClientProps {
 export function CategoryClient({ initialCategories }: CategoryClientProps) {
   const [categories, setCategories] = useState(initialCategories);
   const [isPending, startTransition] = useTransition();
-  const { toast } = useToast();
   const router = useRouter();
-
-  const showToast = (type: 'success' | 'error', message: string) => {
-    toast({
-      variant: type === 'error' ? 'destructive' : 'default',
-      title: type === 'success' ? 'Éxito' : 'Error',
-      description: message,
-    });
-  };
 
   const openEditPage = (categoryId: number) => {
     router.push(`/admin/categorias/editar/${categoryId}`);
@@ -41,9 +32,9 @@ export function CategoryClient({ initialCategories }: CategoryClientProps) {
         const result = await deleteCategory(id);
         if (result?.error) {
           setCategories(previousCategories);
-          showToast('error', result.error);
+          toast.error(result.error);
         } else {
-          showToast('success', 'Categoría eliminada exitosamente');
+          toast.success('Categoría eliminada exitosamente');
         }
       });
     }

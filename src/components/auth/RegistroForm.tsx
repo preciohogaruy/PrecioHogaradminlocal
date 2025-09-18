@@ -11,7 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Loader2, AlertCircle, User, Mail, Lock, ArrowRight, ArrowLeft, PartyPopper, Phone, MapPin, Clock } from 'lucide-react';
 import { registerUser } from '@/app/actions/auth';
@@ -29,7 +29,6 @@ type RegistroFormValues = z.infer<typeof registroFormSchema>;
 
 export function RegistroForm() {
   const router = useRouter();
-  const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [step, setStep] = useState(1);
@@ -72,16 +71,13 @@ export function RegistroForm() {
 
     if (result?.error) {
         setServerError(result.error);
-        toast({
-            variant: 'destructive',
-            title: 'Error en el registro',
+        toast.error('Error en el registro', {
             description: result.error,
         });
         setIsSubmitting(false);
     } else {
-        toast({
-          title: '¡Registro exitoso!',
-          description: 'Bienvenido/a a PrecioHogar. Serás redirigido.',
+        toast.success('¡Registro exitoso!', {
+            description: 'Bienvenido/a a PrecioHogar. Serás redirigido.',
         });
         router.push('/');
     }

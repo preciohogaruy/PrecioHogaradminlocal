@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useCallback, useRef } from 'react';
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { UploadCloud, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -13,7 +13,6 @@ interface FileUploaderProps {
 const FileUploader = ({ onFiles, isConverting }: FileUploaderProps) => {
   const [isDragging, setIsDragging] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { toast } = useToast();
 
   const handleFileSelect = (files: FileList | null) => {
     if (!files) return;
@@ -22,9 +21,7 @@ const FileUploader = ({ onFiles, isConverting }: FileUploaderProps) => {
     );
 
     if (acceptedFiles.length !== files.length) {
-      toast({
-        variant: 'destructive',
-        title: 'Formato no válido',
+      toast.error('Formato no válido', {
         description: 'Por favor, sube solo imágenes en formato PNG, JPG o WEBP.',
       });
     }

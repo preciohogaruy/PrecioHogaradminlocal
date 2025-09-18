@@ -7,7 +7,7 @@ import 'react-image-crop/dist/ReactCrop.css';
 import FileUploader from '@/components/file-uploader';
 import ImageList from '@/components/image-list';
 import ImageConverterActions from './ImageConverterActions';
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import type { ConvertedFile, WebPVariant } from '@/app/types/image';
 import ImageCropper from './ImageCropper';
 
@@ -21,8 +21,6 @@ export default function ImageConverterContainer() {
   const [convertedFiles, setConvertedFiles] = useState<ConvertedFile[]>([]);
   const [isConverting, setIsConverting] = useState(false);
   const [imageToCrop, setImageToCrop] = useState<{file: File, dataUrl: string} | null>(null);
-
-  const { toast } = useToast();
 
   useEffect(() => {
     return () => {
@@ -130,9 +128,7 @@ export default function ImageConverterContainer() {
     const fileId = `${imageToCrop.file.name}-${imageToCrop.file.lastModified}`;
 
     if (existingIds.has(fileId)) {
-      toast({
-        variant: "destructive",
-        title: "Archivo duplicado",
+      toast.error("Archivo duplicado", {
         description: `La imagen "${imageToCrop.file.name}" ya ha sido agregada.`,
       });
       setIsConverting(false);
@@ -158,15 +154,13 @@ export default function ImageConverterContainer() {
 
     } catch (error: any) {
       console.error('Conversion error:', error);
-      toast({
-        variant: "destructive",
-        title: "Error de Conversión",
+      toast.error("Error de Conversión", {
         description: error.message || `No se pudo convertir la imagen "${imageToCrop.file.name}".`,
       });
     }
 
     setIsConverting(false);
-  }, [imageToCrop, convertedFiles, toast]);
+  }, [imageToCrop, convertedFiles]);
 
 
   const handleRemove = (id: string) => {

@@ -6,14 +6,13 @@ import JSZip from 'jszip';
 import FileUploader from '@/components/file-uploader';
 import ImageList from '@/components/image-list';
 import { Button } from '@/components/ui/button';
-import { useToast } from "@/hooks/use-toast";
+import { toast } from "sonner";
 import { Package, Trash2 } from 'lucide-react';
 import type { ConvertedFile } from '@/app/types/image';
 
 const ImageConverter = () => {
   const [convertedFiles, setConvertedFiles] = useState<ConvertedFile[]>([]);
   const [isConverting, setIsConverting] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     // Cleanup object URLs on component unmount
@@ -73,9 +72,7 @@ const ImageConverter = () => {
     for (const file of files) {
       const fileId = `${file.name}-${file.lastModified}`;
       if (existingIds.has(fileId)) {
-          toast({
-            variant: "destructive",
-            title: "Archivo duplicado",
+          toast.error("Archivo duplicado", {
             description: `La imagen "${file.name}" ya ha sido agregada.`,
           });
           continue;
@@ -85,9 +82,7 @@ const ImageConverter = () => {
         newFiles.push(converted);
       } catch (error) {
         console.error('Conversion error:', error);
-        toast({
-          variant: "destructive",
-          title: "Error de Conversión",
+        toast.error("Error de Conversión", {
           description: `No se pudo convertir la imagen "${file.name}".`,
         });
       }
@@ -95,7 +90,7 @@ const ImageConverter = () => {
     
     setConvertedFiles(prev => [...prev, ...newFiles]);
     setIsConverting(false);
-  }, [convertedFiles, toast]);
+  }, [convertedFiles]);
 
   const handleRemove = (id: string) => {
     setConvertedFiles(files => {
