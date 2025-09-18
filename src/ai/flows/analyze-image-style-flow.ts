@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Un agente de IA para analizar el estilo visual de una imagen y generar un perfil de contexto.
@@ -58,6 +59,6 @@ const analyzeImageStyleFlow = ai.defineFlow(
   },
   async (input) => {
     const response = await analyzeImageStylePrompt(input);
-    return response.output!;
+    return response;
   }
 );

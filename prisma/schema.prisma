@@ -1,48 +1,58 @@
+
+datasource db {
+  provider  = "postgresql"
+  url  	    = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
 generator client {
   provider = "prisma-client-js"
 }
 
-datasource db {
-  provider  = "postgresql"
-  url       = env("DATABASE_URL")
-  directUrl = env("DIRECT_URL")
-}
-
-model Category {
-  id          Int       @id @default(autoincrement())
-  name        String    @unique
-  description String?
-  tag         String    @unique
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
-  products    Product[]
-}
-
-model Product {
-  id          Int      @id @default(autoincrement())
-  productId   String   @unique
-  title       String
-  description String?
-  price       Float
-  quantity    Int      @default(0)
-  image       String?
-  rating      Float    @default(0)
-  badge       String?
-  isActive    Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-  category    Category @relation(fields: [categoryId], references: [id])
-  categoryId  Int
-}
-
 model User {
-  id            Int       @id @default(autoincrement())
-  email         String    @unique
+  id            Int      @id @default(autoincrement())
+  email         String   @unique
   name          String
   password      String
   phone         String?
   address       String?
   deliveryNotes String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Product {
+  id            Int      @id @default(autoincrement())
+  productId     String   @unique
+  title         String
+  description   String?
+  price         Float
+  quantity      Int
+  image         String?
+  rating        Float    @default(0)
+  badge         String?
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  category      Category @relation(fields: [categoryId], references: [id])
+  categoryId    Int
+}
+
+model Category {
+  id            Int      @id @default(autoincrement())
+  name          String   @unique
+  description   String?
+  tag           String   @unique @db.VarChar(3)
+  products      Product[]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model ImagePromptStyle {
+  id        Int      @id @default(autoincrement())
+  name      String   @unique
+  styleJson String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

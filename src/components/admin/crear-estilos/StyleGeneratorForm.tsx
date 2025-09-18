@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useRef } from 'react';
@@ -23,9 +24,13 @@ const styleFormSchema = z.object({
 
 type StyleFormValues = z.infer<typeof styleFormSchema>;
 
-export function StyleGeneratorForm() {
+interface StyleGeneratorFormProps {
+  onAnalysisComplete: (result: AnalyzeImageStyleOutput | null) => void;
+  analysisResult: AnalyzeImageStyleOutput | null;
+}
+
+export function StyleGeneratorForm({ onAnalysisComplete, analysisResult }: StyleGeneratorFormProps) {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<AnalyzeImageStyleOutput | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -50,21 +55,21 @@ export function StyleGeneratorForm() {
       }
       setPreviewUrl(URL.createObjectURL(file));
       form.setValue('image', file);
-      setAnalysisResult(null); // Reset result when new image is uploaded
+      onAnalysisComplete(null); // Reset result when new image is uploaded
     }
   };
 
   const onSubmit = async (values: StyleFormValues) => {
     setIsAnalyzing(true);
     setServerError(null);
-    setAnalysisResult(null);
+    onAnalysisComplete(null);
 
     try {
       const imageDataUri = await fileToDataUri(values.image);
       const result = await analyzeImageStyle({ imageDataUri });
       
-      if (result) {
-        setAnalysisResult(result);
+      if (result.output) {
+        onAnalysisComplete(result.output);
         toast.success('Análisis Completado', {
           description: 'Se ha extraído el perfil de estilo de la imagen.',
         });
@@ -177,7 +182,7 @@ export function StyleGeneratorForm() {
               <CardHeader>
                 <CardTitle>2. Perfil de Estilo Generado</CardTitle>
                 <CardDescription>
-                  Este es el perfil JSON extraído de la imagen. Puedes copiarlo y usarlo en tus flujos de trabajo de generación de imágenes.
+                  Este es el perfil JSON extraído de la imagen. Puedes copiarlo y usarlo o guardarlo para más tarde.
                 </CardDescription>
               </CardHeader>
               <CardContent>
