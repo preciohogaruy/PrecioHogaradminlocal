@@ -1,21 +1,32 @@
+
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { KeyRound, ShieldAlert } from 'lucide-react';
 
 const CORRECT_PASSWORD = '123456789';
+const AUTH_SESSION_KEY = 'isAdminAuthenticated';
 
 export function Login({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    // Comprobar si el usuario ya está autenticado en la sesión actual
+    const sessionAuth = sessionStorage.getItem(AUTH_SESSION_KEY);
+    if (sessionAuth === 'true') {
+      setIsAuthenticated(true);
+    }
+  }, []);
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (password === CORRECT_PASSWORD) {
+      sessionStorage.setItem(AUTH_SESSION_KEY, 'true'); // Guardar en sessionStorage
       setIsAuthenticated(true);
       setError('');
     } else {
