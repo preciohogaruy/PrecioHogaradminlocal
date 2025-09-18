@@ -2,7 +2,7 @@
 import { PrismaClient } from '@prisma/client';
 
 // Importar los datos de los archivos JSON
-import categoriesData from './data/categorys.json';
+import categoriesData from './data/categories.json';
 import productsData from './data/products.json';
 import imagetypesData from './data/imagetypes.json';
 import imagepromptstylesData from './data/imagepromptstyles.json';

@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useRef } from 'react';
-import ReactCrop, { type Crop, centerCrop, makeAspectCrop } from 'react-image-crop';
+import ReactCrop, { type Crop, centerCrop } from 'react-image-crop';
 import {
   Dialog,
   DialogContent,
@@ -78,20 +78,14 @@ export default function ImageCropper({
 
   function onImageLoad(e: React.SyntheticEvent<HTMLImageElement>) {
     const { width, height } = e.currentTarget;
-    const initialCrop = centerCrop(
-      makeAspectCrop(
-        {
-          unit: '%',
-          width: 90,
-        },
-        1,
-        width,
-        height
-      ),
-      width,
-      height
-    );
-    setCrop(initialCrop);
+    const initialCrop: Crop = {
+        unit: '%',
+        width: 90,
+        height: 90,
+        x: 5,
+        y: 5
+    };
+    setCrop(centerCrop(initialCrop, width, height));
   }
 
   async function handleCrop() {
@@ -115,7 +109,6 @@ export default function ImageCropper({
           <ReactCrop
             crop={crop}
             onChange={(c) => setCrop(c)}
-            aspect={1}
             className="max-h-[70vh]"
           >
             <img ref={imgRef} src={imageSrc} onLoad={onImageLoad} alt="Recortar" />
