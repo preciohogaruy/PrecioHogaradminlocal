@@ -64,7 +64,7 @@ const analyzeProductImageFlow = ai.defineFlow(
     outputSchema: AnalyzeProductImageOutputSchema,
   },
   async (input) => {
-    const { output } = await analyzeProductPrompt(input);
-    return output!;
+    const response = await analyzeProductPrompt(input);
+    return response.output!;
   }
 );

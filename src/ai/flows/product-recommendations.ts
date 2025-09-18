@@ -49,7 +49,7 @@ const productRecommendationsFlow = ai.defineFlow(
     outputSchema: ProductRecommendationsOutputSchema,
   },
   async input => {
-    const {output} = await productRecommendationsPrompt(input);
-    return output!;
+    const response = await productRecommendationsPrompt(input);
+    return response.output!;
   }
 );

@@ -57,7 +57,7 @@ const analyzeImageStyleFlow = ai.defineFlow(
     outputSchema: AnalyzeImageStyleOutputSchema,
   },
   async (input) => {
-    const { output } = await analyzeImageStylePrompt(input);
-    return output!;
+    const response = await analyzeImageStylePrompt(input);
+    return response.output!;
   }
 );

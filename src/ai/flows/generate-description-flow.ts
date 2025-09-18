@@ -67,7 +67,7 @@ const generateImageDescriptionFlow = ai.defineFlow(
     outputSchema: GenerateImageDescriptionOutputSchema,
   },
   async (input) => {
-    const { output } = await descriptionGeneratorPrompt(input);
-    return output!;
+    const response = await descriptionGeneratorPrompt(input);
+    return response.output!;
   }
 );
